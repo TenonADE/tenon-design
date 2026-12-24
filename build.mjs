@@ -1,8 +1,8 @@
 // 由 tokens/*.json（DTCG）生成各端用的文件，由各端在自己的仓库里调用：
-//   node ../design/build.mjs css=<路径> theme=<路径> dart=<路径> [--check]
-// 路径相对当前目录。--check 只比较，不写文件。
-import { readFile, writeFile } from "node:fs/promises";
-import { basename, join } from "node:path";
+//   node ../design/build.mjs css=<路径> theme=<路径> dart=<路径> domo=<目录> [--check]
+// domo 是原样复制 domo/ 里的头像。路径相对当前目录。--check 只比较，不写文件。
+import { cp, readdir, readFile, writeFile } from "node:fs/promises";
+import { basename, join, relative } from "node:path";
 import StyleDictionary from "style-dictionary";
 
 const NOTE = "由 tenon-design 的 tokens/*.json 生成，请勿手改。";
@@ -65,9 +65,31 @@ const formats = {
     + dartClass("RadiusTokens", light.tokens.filter((token) => token.path[0] === "radius")),
 };
 
+const domo = join(import.meta.dirname, "domo");
+
+async function sameDomo(path) {
+  const files = (await readdir(domo, { recursive: true, withFileTypes: true }))
+    .filter((entry) => entry.isFile()).map((entry) => relative(domo, join(entry.parentPath, entry.name)));
+  const same = await Promise.all(files.map(async (file) =>
+    (await readFile(join(domo, file))).equals(await readFile(join(path, file)).catch(() => Buffer.alloc(0)))));
+  return same.every(Boolean);
+}
+
 const args = process.argv.slice(2);
 for (const arg of args.filter((item) => item !== "--check")) {
   const [format, path] = arg.split("=");
+  if (format === "domo") {
+    if (!args.includes("--check")) {
+      await cp(domo, path, { recursive: true });
+      console.log(`已复制 ${path}`);
+    } else if (await sameDomo(path)) {
+      console.log(`${path} 已是最新`);
+    } else {
+      console.error(`${path} 与 tenon-design 的 domo/ 不一致，请重新复制`);
+      process.exitCode = 1;
+    }
+    continue;
+  }
   const content = formats[format]();
   if (!args.includes("--check")) {
     await writeFile(path, content);
