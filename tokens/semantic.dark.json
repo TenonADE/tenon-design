@@ -116,6 +116,10 @@
       "$type": "color",
       "$value": "#ff7b72"
     },
+    "error-solid": {
+      "$type": "color",
+      "$value": "#cf3f38"
+    },
     "error-surface": {
       "$type": "color",
       "$value": "#43211f"
