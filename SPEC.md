@@ -27,7 +27,7 @@
 
 - `accent.default` 是主要按钮的底，上面放 `accent.text`。强调色的文字和图标用 `accent.link`。`accent.vivid` 只给悬浮圆按钮，上面放白色图标。
 - `surface.selected` 是选中底，`surface.mine` 是我的消息。
-- 状态色固定，主题改不了。橙色只表示需要用户处理，红色只表示失败或删除，绿色只表示通过或新增。
+- 状态色固定，主题改不了。橙色只表示需要用户处理，绿色只表示通过或新增。红色只表示失败、删除和不再询问的权限档位 `full-access`（桌面叫“完全放手”，手机叫“完全访问”）：选中时的图标和文字，以及权限菜单里的这一项，都用 `status.error`。
 - `status.running`、`status.background`、`status.unread` 和 `status.waiting-dot` 只画图形，不写字。
 - 工具图标是 `tool` 颜色的圆底加白色图标，失败时换成 `tool.fail`。
 
