@@ -6,22 +6,40 @@ import { basename, join, relative } from "node:path";
 import StyleDictionary from "style-dictionary";
 
 const NOTE = "由 tenon-design 的 tokens/*.json 生成，请勿手改。";
-const isSemantic = (token) => basename(token.filePath).startsWith("semantic.");
+const SIZES = ["small", "standard", "large"];
+const read = async (name) => JSON.parse(await readFile(join(import.meta.dirname, "tokens", `${name}.json`), "utf8"));
 
-async function build(theme, selector, onlySemantic) {
+const [primitive, navyTokens, themes] = await Promise.all(["primitive", "semantic.navy", "themes"].map(read));
+
+/** `{"a.b": value}` 转成 DTCG 的嵌套写法。主题里只有颜色。 */
+function nested(values) {
+  const root = {};
+  for (const [name, $value] of Object.entries(values)) {
+    const [group, key] = name.split(".");
+    (root[group] ??= {})[key] = { $type: "color", $value };
+  }
+  return root;
+}
+
+const isPrimitive = (token) => token.filePath && basename(token.filePath) === "primitive.json";
+const isScale = (token) => ["type", "size"].includes(token.path[0]);
+
+// 默认主题是晴空，它的取值和 semantic 一起组成完整的一套。
+async function build(theme, selector, filter, tone) {
   const sd = new StyleDictionary({
-    source: ["primitive", `semantic.${theme}`].map((name) => join(import.meta.dirname, "tokens", `${name}.json`)),
+    source: ["primitive", `semantic.${theme}`, ...(tone ? [`semantic.${tone}`] : [])].map((name) => join(import.meta.dirname, "tokens", `${name}.json`)),
+    tokens: nested({ ...themes.sky[theme], ...(tone && themes.sky[tone]) }),
     usesDtcg: true,
-    log: { verbosity: "silent" },
+    log: { verbosity: "silent", warnings: "disabled" },
     platforms: {
       css: {
         prefix: "tn",
-        transforms: ["name/kebab", "fontFamily/css"],
+        transforms: ["name/kebab", "fontFamily/css", "shadow/css/shorthand"],
         files: [
           {
             destination: "tokens.css",
             format: "css/variables",
-            filter: onlySemantic ? isSemantic : undefined,
+            filter,
             options: { selector, outputReferences: true, showFileHeader: false },
           },
         ],
@@ -33,36 +51,89 @@ async function build(theme, selector, onlySemantic) {
   return { css: String(file.output), tokens: allTokens };
 }
 
-const light = await build("light", ":root", false);
-const dark = await build("dark", ["@media (prefers-color-scheme: dark)", ":root"], true);
+const light = await build("light", ":root", (token) => !isScale(token));
+const dark = await build("dark", ["@media (prefers-color-scheme: dark)", ":root"], (token) => !isPrimitive(token));
+const navyFull = await build("dark", ":root", undefined, "navy");
+// 深蓝底调只写和石墨不同的值，其余沿用深色。
+const navyOverrides = Object.entries(navyTokens).flatMap(([group, items]) =>
+  Object.entries(items).map(([key, { $value }]) => [`${group}.${key}`, $value]));
 
-// 主题文件能改语义颜色、圆角和字体；调色板和动画时长不开放。
-const themeTokens = Object.fromEntries(light.tokens
-  .filter((token) => isSemantic(token) || ["radius", "font"].includes(token.path[0]))
-  .map((token) => [token.path.join("."), {
-    type: token.$type,
-    light: token.$value,
-    dark: dark.tokens.find((other) => other.name === token.name).$value,
-  }]));
+/** 桌面的字号和尺寸，随 <html data-size> 换档，不写时是标准。 */
+function scaleCss(size) {
+  const vars = ["type", "size"].flatMap((group) => Object.entries(primitive[group]).flatMap(([name, item]) => [
+    `--tn-${group}-${name}: ${item.desktop[size].$value};`,
+    ...(group === "type" && size === "standard" ? [`--tn-type-${name}-weight: ${item.weight.$value};`, `--tn-type-${name}-line: ${item.line.$value};`] : []),
+  ]));
+  return `${size === "standard" ? ":root" : `:root[data-size="${size}"]`} {\n${vars.map((line) => `  ${line}\n`).join("")}}\n`;
+}
 
-// 手机端只用语义颜色和圆角。
-function dartClass(name, tokens) {
-  const lines = tokens.map(({ path, $type, $value }) => {
-    const field = path.join("-").replace(/-(\w)/g, (_, char) => char.toUpperCase());
-    // CSS 的透明度在末尾，Dart 的在开头。
-    const value = $type === "color" ? `Color(0x${$value.slice(7) || "ff"}${$value.slice(1, 7)})` : parseFloat($value).toFixed(1);
-    return `  static const ${field} = ${value};\n`;
-  });
-  return `\nabstract final class ${name} {\n${lines.join("")}}\n`;
+const pair = (token) => [token.path.join("."), {
+  type: token.$type,
+  light: token.$value,
+  dark: dark.tokens.find((other) => other.name === token.name).$value,
+}];
+const isFixed = ({ path: [group, name] }) => ["status", "tool", "avatar", "shadow"].includes(group) || (group === "radius" && name === "full");
+const isThemeable = (token) => !isFixed(token) && ["surface", "text", "border", "accent", "wall", "radius", "font"].includes(token.path[0]);
+const pairs = (filter) => Object.fromEntries(light.tokens.filter(filter).map(pair));
+
+function themeTs() {
+  const value = (name, data) => `export const ${name} = ${JSON.stringify(data, null, 2)} as const;\n`;
+  return [
+    `// ${NOTE}\n// 主题文件可以改的 token。\n${value("themeTokens", pairs(isThemeable))}`,
+    `// 主题改不了的 token：状态、工具和头像颜色，阴影，全圆角。\n${value("fixedTokens", pairs(isFixed))}`,
+    `// 深蓝底调，盖在深色上面。\n${value("navyTokens", Object.fromEntries(navyOverrides))}`,
+    `// 内置主题，sky 是默认。navy 盖在 dark 上面，只在深蓝底调时用。\n${value("builtinThemes", themes)}`,
+  ].join("\n");
+}
+
+const camel = (parts) => parts.join("-").replace(/-(\w)/g, (_, char) => char.toUpperCase());
+// CSS 的透明度在末尾，Dart 的在开头。
+const dartColor = (hex) => `Color(0x${hex.slice(7) || "ff"}${hex.slice(1, 7)})`;
+const dartNumber = (value) => parseFloat(value).toFixed(1);
+const dartClass = (name, fields) =>
+  `\nabstract final class ${name} {\n${fields.map(([field, value]) => `  static const ${field} = ${value};\n`).join("")}}\n`;
+
+function dartValue({ $type, $value, original }) {
+  if ($type === "color") return dartColor($value);
+  if ($type !== "shadow") return dartNumber($value);
+  const { offsetX, offsetY, blur, color } = original.$value;
+  return `BoxShadow(offset: Offset(${dartNumber(offsetX)}, ${dartNumber(offsetY)}), blurRadius: ${dartNumber(blur)}, color: ${dartColor(color)})`;
+}
+
+function dart() {
+  const fields = (tokens) => tokens.map((token) => [camel(token.path), dartValue(token)]);
+  const modeFields = (tokens) => fields(tokens.filter((token) => !isPrimitive(token)));
+  const darkFields = modeFields(dark.tokens);
+  const navy = new Map(modeFields(navyFull.tokens));
+  const group = (name, start = 1) => light.tokens.filter((token) => token.path[0] === name).map((token) => [camel(token.path.slice(start)), dartValue(token)]);
+  const list = (item) => `[${SIZES.map((size) => dartNumber(item.phone[size].$value)).join(", ")}]`;
+  const themeKeys = Object.keys(themes.sky.light);
+  const theme = (values) => `ThemeColors(${themeKeys.map((key) => `${camel(key.split("."))}: ${dartColor(values[key])}`).join(", ")})`;
+  return [
+    `// ${NOTE}\n// dart format off\nimport 'package:flutter/painting.dart';\n`,
+    dartClass("LightTokens", modeFields(light.tokens)),
+    dartClass("DarkTokens", darkFields),
+    "\n/// 深蓝底调，名字和 [DarkTokens] 相同。",
+    dartClass("NavyTokens", [...navy]),
+    dartClass("RadiusTokens", fields(light.tokens.filter((token) => token.path[0] === "radius"))),
+    dartClass("SpaceTokens", fields(light.tokens.filter((token) => token.path[0] === "space"))),
+    dartClass("ToolTokens", group("tool")),
+    "\n/// 头像的渐变，从上到下。放表情时的淡底随深浅变，在各套颜色的 avatar*Tint。",
+    `\nconst avatarGradients = <String, List<Color>>{\n${Object.entries(primitive.avatar).map(([name, { from, to }]) => `  '${name}': [${dartColor(from.$value)}, ${dartColor(to.$value)}],\n`).join("")}};\n`,
+    "\n/// 一种文字角色。sizes 依次是小、标准、大。\nfinal class TypeToken {\n  const TypeToken(this.sizes, this.weight, this.height);\n  final List<double> sizes;\n  final int weight;\n  final double height;\n}\n",
+    dartClass("TypeTokens", Object.entries(primitive.type).map(([name, item]) => [name, `TypeToken(${list(item)}, ${item.weight.$value}, ${item.line.$value})`])),
+    "\n/// 手机的尺寸，依次是小、标准、大。",
+    dartClass("SizeTokens", Object.entries(primitive.size).map(([name, item]) => [camel([name]), `<double>${list(item)}`])),
+    `\n/// 一套内置主题在一种底色下的颜色。\nfinal class ThemeColors {\n  const ThemeColors({${themeKeys.map((key) => `required this.${camel(key.split("."))}`).join(", ")}});\n${themeKeys.map((key) => `  final Color ${camel(key.split("."))};\n`).join("")}}\n`,
+    "\n/// 内置主题，sky 是默认。",
+    `\nconst builtinThemes = <String, ({ThemeColors light, ThemeColors dark, ThemeColors navy})>{\n${Object.entries(themes).map(([name, item]) => `  '${name}': (light: ${theme(item.light)}, dark: ${theme(item.dark)}, navy: ${theme({ ...item.dark, ...item.navy })}),\n`).join("")}};\n`,
+  ].join("");
 }
 
 const formats = {
-  css: () => [`/* ${NOTE} */`, light.css, dark.css].join("\n"),
-  theme: () => `// ${NOTE}\nexport const themeTokens = ${JSON.stringify(themeTokens, null, 2)} as const;\n`,
-  dart: () => `// ${NOTE}\nimport 'dart:ui';\n`
-    + dartClass("LightTokens", light.tokens.filter(isSemantic))
-    + dartClass("DarkTokens", dark.tokens.filter(isSemantic))
-    + dartClass("RadiusTokens", light.tokens.filter((token) => token.path[0] === "radius")),
+  css: () => [`/* ${NOTE} */`, light.css, ...["standard", "small", "large"].map(scaleCss), dark.css].join("\n"),
+  theme: themeTs,
+  dart,
 };
 
 const domo = join(import.meta.dirname, "domo");

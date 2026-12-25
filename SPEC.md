@@ -1,0 +1,80 @@
+# 界面规范
+
+桌面端和手机端共用。数值都在 [`tokens/`](tokens/)，每一项的用途写在它的 `$description` 里。这里只写规则。
+
+## 总则
+
+1. 组件里只用 token 名字，不写颜色值、字号数字和圆角数字。缺了先补 token。
+2. 靠底色分层，不靠线。卡片不描边，一屏内的分隔线尽量少。
+3. 首页和任务页露出背景（`wall`），列表、设置和代码永远是纯色底。换了背景图，文字也都在卡片或玻璃底（`surface.glass`）上。
+4. 文字对比度不低于 4.5:1，图标、圆点和头像字母不低于 3:1。头像旁边一定另有项目名。
+
+## 字号和尺寸
+
+- 字号只有 7 种角色：`page`、`title`、`body`、`ui`、`meta`、`code`、`micro`。字重只用 400、500、600、700。
+- 用户可以选小、标准、大。字号、行高、图标一起换档，间距和圆角不变。手机在系统字号的基础上再套这一档。
+- `ui` 默认 400，未读和两行列表的名称用 600。
+- 手机可点的区域不小于 44 px，看上去更小的按钮要补足点击范围。
+- 两行列表用 `size.row-tall` 和 `size.avatar`，单行列表用 `size.row` 和 `size.icon`。下一层的图标对齐上一层的文字，每层缩进 `size.indent`。
+
+## 圆角、间距和阴影
+
+- 里层圆角比外层小一级。
+- 间距只取 `space` 里的 6 个值。图标和文字之间用 8，卡片内边距用 16。
+- 灰底上的卡片没有阴影。背景上的消息和输入区用 `shadow.1`，侧栏、底栏、菜单和悬浮的圆按钮用 `shadow.2`。
+
+## 颜色
+
+- `accent.default` 是主要按钮的底，上面放 `accent.text`。强调色的文字和图标用 `accent.link`。`accent.vivid` 只给悬浮圆按钮，上面放白色图标。
+- `surface.selected` 是选中底，`surface.mine` 是我的消息。
+- 状态色固定，主题改不了。橙色只表示需要用户处理，红色只表示失败或删除，绿色只表示通过或新增。
+- `status.running`、`status.background`、`status.unread` 和 `status.waiting-dot` 只画图形，不写字。
+- 工具图标是 `tool` 颜色的圆底加白色图标，失败时换成 `tool.fail`。
+
+## 主题
+
+- 内置 6 套：晴空 `sky`（默认）、薄荷 `mint`、暖阳 `amber`、紫藤 `lilac`、蔷薇 `rose`、素净 `plain`。一套主题是背景、强调色、选中底和我的消息。
+- 深色有两种底调：石墨（默认）和深蓝。
+- 用户还可以自选强调色，把背景换成纯色或自己的图片。图片只存在本机，可以调淡化程度。
+- 自选的强调色由各端算出其余几种，保证总则第 4 条的对比度。
+- 背景没有图案，只有渐变，写法是：
+
+```css
+radial-gradient(85% 90% at 0 0, <wall.top-left>, transparent 72%),
+radial-gradient(80% 85% at 100% 0, <wall.top-right>, transparent 74%),
+radial-gradient(85% 85% at 100% 100%, <wall.bottom-right>, transparent 72%),
+<wall.base>
+```
+
+## 图标
+
+用 [Phosphor](https://phosphoricons.com)（MIT），平时用 regular，选中和彩色底上用 fill。助手用各自的商标图形。
+
+## 项目头像
+
+只用在两行列表和任务页顶栏。圆形，右下角嵌助手图标，图标外圈用所在底色隔开。
+
+- 没改过时显示字母：取项目名最后一段的前两个字母，中文名取第一个字。`tenon-desktop` 是 De，`tenon` 是 Te。
+- 可以改成文字（最多两个字）、内置图标、表情或图片。
+- 背景是 `avatar` 的 8 种渐变。默认按项目文件夹名自动分配，各端一致，换主题和改显示名都不变，算法见下。用户也可以指定。
+- 文字和图标是白色，压在渐变上。表情换成同色的淡底（`avatar.<颜色>.tint`）。图片铺满，不用背景色。
+- 图片裁成正方形，压成边长不超过 256、不超过 64 KB，格式是 WebP、JPEG 或 PNG。
+- 单行列表里不放字母：表情和图标直接显示，图片显示成小圆图，文字头像和没改过的显示文件夹图标。
+- Domo 用自己的内置形象，同样是圆形，不带助手图标。
+
+自动分配颜色：取项目文件夹名的 UTF-8 字节，按 32 位 FNV-1a 算出无符号整数，取最高 3 位（0–7），依次对应 `blue`、`indigo`、`pink`、`violet`、`teal`、`green`、`olive`、`slate`。
+
+可选的内置图标如下，左边是存进用户数据的名字，发布后不能改，右边是 Phosphor 的图标。以前存下的 `laptop`、`mini-pc` 照常显示，不再列为项目的选项。
+
+| 名字 | 图标 | 名字 | 图标 | 名字 | 图标 |
+| --- | --- | --- | --- | --- | --- |
+| `code` | code | `cloud` | cloud | `music` | music-notes |
+| `terminal` | terminal-window | `chart` | chart-bar | `game` | game-controller |
+| `globe` | globe | `shield` | shield-check | `shop` | shopping-bag |
+| `phone` | device-mobile | `wrench` | wrench | `flask` | flask |
+| `desktop` | monitor | `book` | book-open | `lightbulb` | lightbulb |
+| `server` | hard-drives | `document` | file-text | `rocket` | rocket-launch |
+| `database` | database | `palette` | palette | `heart` | heart |
+| `cube` | cube | `camera` | camera | `house` | house |
+
+可选的表情：📊 📝 📚 💰 🛒 📷 🎨 🎮 🎵 🌐 📱 🤖 🧪 🔧 🚀 🏠 🔒 🌱 💡 ⭐ 🐳 🍀 🔥 🎯，也可以自己输入一个。

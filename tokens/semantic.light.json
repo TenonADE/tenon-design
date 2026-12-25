@@ -2,143 +2,240 @@
   "surface": {
     "app": {
       "$type": "color",
-      "$value": "{palette.gray.0}"
+      "$value": "#f1f1f3",
+      "$description": "页面底色，卡片之间露出的部分"
     },
     "sidebar": {
       "$type": "color",
-      "$value": "{palette.gray.50}"
-    },
-    "raised": {
-      "$type": "color",
-      "$value": "{palette.gray.0}"
+      "$value": "#ffffff",
+      "$description": "侧栏面板、手机整片列表"
     },
     "sunken": {
       "$type": "color",
-      "$value": "{palette.gray.25}"
+      "$value": "#f6f6f8",
+      "$description": "图标栏"
     },
-    "popover": {
+    "raised": {
       "$type": "color",
-      "$value": "{palette.gray.0}"
+      "$value": "#ffffff",
+      "$description": "卡片、助手回复、输入区"
     },
-    "hover": {
+    "field": {
       "$type": "color",
-      "$value": "{palette.black.4}"
-    },
-    "selected": {
-      "$type": "color",
-      "$value": "{palette.black.7}"
+      "$value": "#f0f1f3",
+      "$description": "搜索框、胶囊、次要按钮"
     },
     "code": {
       "$type": "color",
-      "$value": "{palette.gray.25}"
+      "$value": "#f4f5f7",
+      "$description": "代码块、改动列表"
+    },
+    "glass": {
+      "$type": "color",
+      "$value": "#ffffffd9",
+      "$description": "悬浮在背景上的顶栏、底栏，带模糊"
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "#0000000a",
+      "$description": "悬停"
+    },
+    "popover": {
+      "$type": "color",
+      "$value": "{surface.raised}"
     },
     "tooltip": {
       "$type": "color",
-      "$value": "{palette.gray.800}"
+      "$value": "#26292e"
     },
     "overlay": {
       "$type": "color",
-      "$value": "#14161c4d"
+      "$value": "#00000066"
     }
   },
   "text": {
     "primary": {
       "$type": "color",
-      "$value": "{palette.ink.900}"
+      "$value": "#111214",
+      "$description": "标题、名称"
     },
     "body": {
       "$type": "color",
-      "$value": "{palette.gray.700}"
+      "$value": "#1f2124",
+      "$description": "正文、列表名"
     },
     "secondary": {
       "$type": "color",
-      "$value": "{palette.gray.550}"
+      "$value": "#565c63",
+      "$description": "次要按钮、步骤摘要"
     },
     "tertiary": {
       "$type": "color",
-      "$value": "{palette.gray.500}"
+      "$value": "#666b72",
+      "$description": "时间、第二行、占位文字"
     },
     "disabled": {
       "$type": "color",
-      "$value": "{palette.gray.300}"
+      "$value": "#b3b7bd"
     },
     "tooltip": {
       "$type": "color",
-      "$value": "{palette.ink.100}"
+      "$value": "#f1f2f3"
     }
   },
   "border": {
     "subtle": {
       "$type": "color",
-      "$value": "{palette.black.5}"
+      "$value": "#00000012",
+      "$description": "仅有的分隔线；卡片不描边"
     },
     "default": {
       "$type": "color",
-      "$value": "{palette.black.8}"
+      "$value": "{border.subtle}"
     },
     "strong": {
       "$type": "color",
-      "$value": "{palette.black.13}"
+      "$value": "#00000026"
     }
   },
   "accent": {
-    "default": {
-      "$type": "color",
-      "$value": "{palette.blue.700}"
-    },
     "text": {
       "$type": "color",
-      "$value": "{palette.gray.0}"
+      "$value": "#ffffff"
     },
     "focus": {
       "$type": "color",
-      "$value": "{palette.blue.700}"
+      "$value": "{accent.link}"
     }
   },
   "status": {
     "waiting": {
       "$type": "color",
-      "$value": "{palette.orange.700}"
+      "$value": "#ad4b00",
+      "$description": "需要你处理：文字"
     },
     "waiting-dot": {
       "$type": "color",
-      "$value": "{palette.orange.500}"
-    },
-    "waiting-surface": {
-      "$type": "color",
-      "$value": "{palette.orange.50}"
-    },
-    "error": {
-      "$type": "color",
-      "$value": "{palette.red.600}"
-    },
-    "error-surface": {
-      "$type": "color",
-      "$value": "{palette.red.50}"
+      "$value": "#f0862a",
+      "$description": "需要你处理：圆点"
     },
     "running": {
       "$type": "color",
-      "$value": "{palette.blue.700}"
-    },
-    "success": {
-      "$type": "color",
-      "$value": "{palette.green.700}"
-    },
-    "interrupted": {
-      "$type": "color",
-      "$value": "{palette.gray.500}"
+      "$value": "#2a8df0",
+      "$description": "正在跑、未读"
     },
     "background": {
       "$type": "color",
-      "$value": "{palette.violet.600}"
+      "$value": "#8069dc",
+      "$description": "后台工作"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "#bd2f28",
+      "$description": "失败、删除"
+    },
+    "error-surface": {
+      "$type": "color",
+      "$value": "#fce1df",
+      "$description": "失败行、删除行的底"
+    },
+    "success": {
+      "$type": "color",
+      "$value": "#1d7f39",
+      "$description": "通过、新增"
+    },
+    "success-surface": {
+      "$type": "color",
+      "$value": "#dcf3e1",
+      "$description": "新增行的底"
+    },
+    "waiting-surface": {
+      "$type": "color",
+      "$value": "#fdeedd"
+    },
+    "interrupted": {
+      "$type": "color",
+      "$value": "{text.tertiary}"
     },
     "starting": {
       "$type": "color",
-      "$value": "{palette.gray.300}"
+      "$value": "{text.disabled}"
     },
     "unread": {
       "$type": "color",
-      "$value": "{palette.blue.700}"
+      "$value": "{status.running}"
+    }
+  },
+  "avatar": {
+    "blue": {
+      "tint": {
+        "$type": "color",
+        "$value": "#e1effb"
+      }
+    },
+    "indigo": {
+      "tint": {
+        "$type": "color",
+        "$value": "#e6e8fb"
+      }
+    },
+    "pink": {
+      "tint": {
+        "$type": "color",
+        "$value": "#fbe6ef"
+      }
+    },
+    "violet": {
+      "tint": {
+        "$type": "color",
+        "$value": "#eee7fb"
+      }
+    },
+    "teal": {
+      "tint": {
+        "$type": "color",
+        "$value": "#daf1f2"
+      }
+    },
+    "green": {
+      "tint": {
+        "$type": "color",
+        "$value": "#e0f2e4"
+      }
+    },
+    "olive": {
+      "tint": {
+        "$type": "color",
+        "$value": "#eff0d8"
+      }
+    },
+    "slate": {
+      "tint": {
+        "$type": "color",
+        "$value": "#e8ebef"
+      }
+    }
+  },
+  "shadow": {
+    "1": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px",
+        "color": "#1020301a"
+      }
+    },
+    "2": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "2px",
+        "blur": "14px",
+        "spread": "0px",
+        "color": "#1020301f"
+      }
     }
   }
 }

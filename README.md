@@ -1,12 +1,12 @@
 # tenon-design
 
-Tenon 各端共用的设计 token 和 Domo 头像。`tokens/*.json`（DTCG 格式）是唯一来源，`build.mjs` 用 Style Dictionary 从它生成各端的文件：
+Tenon 各端共用的界面规范、设计 token 和 Domo 头像。做界面前先读[界面规范](SPEC.md)。`tokens/*.json`（DTCG 格式）是唯一来源，`build.mjs` 用 Style Dictionary 从它生成各端的文件：
 
 | 格式 | 内容 | 使用方 |
 | --- | --- | --- |
-| `css` | 全部 token 的 CSS 变量，含浅色和深色 | `desktop/src/renderer/styles/tokens.gen.css` |
-| `theme` | 桌面端主题文件可以覆盖的 token 和默认值 | `desktop/src/shared/theme-tokens.gen.ts` |
-| `dart` | 浅色、深色的语义颜色，以及圆角 | `mobile/lib/ui/tokens.gen.dart` |
+| `css` | 全部 token 的 CSS 变量，含浅色、深色和三档字号，主题是默认的晴空 | `desktop/src/renderer/styles/tokens.gen.css` |
+| `theme` | 主题文件可以改的 token 和默认值、主题改不了的 token、深蓝底调、内置主题 | `desktop/src/shared/theme-tokens.gen.ts` |
+| `dart` | 浅色、深色、深蓝三套颜色，内置主题，手机的字号和尺寸，圆角、间距、阴影和头像渐变 | `mobile/lib/ui/tokens.gen.dart` |
 | `domo` | 原样复制 `domo/` 里的头像和清单 | `desktop/`、`mobile/` 各自的头像素材目录 |
 
 生成物提交在使用方的仓库里，这里不存。各端构建和打包只用自己仓库里的文件，不需要检出本仓库；重新生成或检查是否过期时才需要。
@@ -15,12 +15,15 @@ Tenon 各端共用的设计 token 和 Domo 头像。`tokens/*.json`（DTCG 格�
 
 | 路径 | 内容 |
 | --- | --- |
-| `tokens/primitive.json` | 第一层 primitive：色板、圆角、动画时长、字体 |
-| `tokens/semantic.light.json`、`tokens/semantic.dark.json` | 第二层 semantic：按用途命名的颜色，引用色板。两份的名字要一致 |
+| `SPEC.md` | 界面规范：这些 token 怎么用 |
+| `tokens/primitive.json` | 不随深浅变的：字号、尺寸、间距、圆角、工具图标色、头像渐变、动画时长、字体 |
+| `tokens/semantic.light.json`、`tokens/semantic.dark.json` | 随深浅变的：按用途命名的颜色和阴影。两份的名字要一致 |
+| `tokens/semantic.navy.json` | 深蓝底调，只写和深色不同的值 |
+| `tokens/themes.json` | 内置主题，写法和主题文件一样。`sky` 是默认，`navy` 只写和 `dark` 不同的值 |
 | `domo/` | Domo 的内置头像，说明见下文 |
 | `build.mjs` | 生成脚本 |
 
-颜色写 `#rrggbb` 或 `#rrggbbaa`，圆角写 `px`。
+颜色写 `#rrggbb` 或 `#rrggbbaa`，尺寸写 `px`。字号和尺寸分桌面（`desktop`）和手机（`phone`），各有小、标准、大三档。
 
 ## 改 token
 
