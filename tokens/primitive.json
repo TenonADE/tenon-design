@@ -235,7 +235,7 @@
       }
     },
     "micro": {
-      "$description": "角标：图标下的文字和数字角标，不用于句子",
+      "$description": "角标：手机底栏图标下的文字和数字角标，不用于句子",
       "desktop": {
         "small": {
           "$type": "dimension",
@@ -307,7 +307,7 @@
       }
     },
     "row-tall": {
-      "$description": "两行行高：活动视图、Domo、联系人式列表",
+      "$description": "两行行高：Domo、联系人式列表",
       "desktop": {
         "small": {
           "$type": "dimension",
@@ -337,8 +337,39 @@
         }
       }
     },
+    "row-medium": {
+      "$description": "两行行高，小一档：活动视图、“需要你”、稍后提醒和更早里的对话",
+      "desktop": {
+        "small": {
+          "$type": "dimension",
+          "$value": "42px"
+        },
+        "standard": {
+          "$type": "dimension",
+          "$value": "46px"
+        },
+        "large": {
+          "$type": "dimension",
+          "$value": "52px"
+        }
+      },
+      "phone": {
+        "small": {
+          "$type": "dimension",
+          "$value": "54px"
+        },
+        "standard": {
+          "$type": "dimension",
+          "$value": "58px"
+        },
+        "large": {
+          "$type": "dimension",
+          "$value": "64px"
+        }
+      }
+    },
     "avatar": {
-      "$description": "头像：只用在两行列表",
+      "$description": "头像：Domo、联系人式列表",
       "desktop": {
         "small": {
           "$type": "dimension",
@@ -365,6 +396,37 @@
         "large": {
           "$type": "dimension",
           "$value": "52px"
+        }
+      }
+    },
+    "avatar-medium": {
+      "$description": "头像，小一档：和 row-medium 一起用",
+      "desktop": {
+        "small": {
+          "$type": "dimension",
+          "$value": "28px"
+        },
+        "standard": {
+          "$type": "dimension",
+          "$value": "30px"
+        },
+        "large": {
+          "$type": "dimension",
+          "$value": "34px"
+        }
+      },
+      "phone": {
+        "small": {
+          "$type": "dimension",
+          "$value": "38px"
+        },
+        "standard": {
+          "$type": "dimension",
+          "$value": "40px"
+        },
+        "large": {
+          "$type": "dimension",
+          "$value": "44px"
         }
       }
     },
