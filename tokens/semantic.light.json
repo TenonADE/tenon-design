@@ -141,7 +141,7 @@
     },
     "success": {
       "$type": "color",
-      "$value": "#1d7f39",
+      "$value": "#1b7a36",
       "$description": "通过、新增"
     },
     "success-surface": {
