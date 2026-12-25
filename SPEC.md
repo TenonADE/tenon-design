@@ -36,7 +36,11 @@
 - 内置 6 套：晴空 `sky`（默认）、薄荷 `mint`、暖阳 `amber`、紫藤 `lilac`、蔷薇 `rose`、素净 `plain`。一套主题是背景、强调色、选中底和我的消息。
 - 深色有两种底调：石墨（默认）和深蓝。
 - 用户还可以自选强调色，把背景换成纯色或自己的图片。图片只存在本机，可以调淡化程度。
-- 自选的强调色由各端算出其余几种，保证总则第 4 条的对比度。
+- 自选的强调色由各端用同一个算法算出其余几种。“调”是每步朝目标色混入 6%，每步取整到 8 位，直到满足条件，最多 100 步：
+  1. `accent.default`：把选的颜色朝黑色调，直到和白字的对比度不低于 4.6。
+  2. `surface.selected`：`accent.default` 混入 `surface.sidebar`，浅色 87%，深色 62%。`surface.mine` 同理，浅色 84%，深色 45%。
+  3. `accent.link`：把 `accent.default` 朝黑色（深色时朝白色）调，直到在 `surface.selected`、`surface.raised`、`surface.sidebar`、`surface.app`、`surface.field` 上都不低于 4.6。
+  4. `accent.vivid`：`accent.default` 混入 15% 白色，再朝黑色调，直到和白色图标的对比度不低于 3.1。
 - 背景没有图案，只有渐变，写法是：
 
 ```css
