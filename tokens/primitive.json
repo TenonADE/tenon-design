@@ -613,7 +613,7 @@
     "blue": {
       "from": {
         "$type": "color",
-        "$value": "#5caeed"
+        "$value": "#52a4e3"
       },
       "to": {
         "$type": "color",
@@ -633,7 +633,7 @@
     "pink": {
       "from": {
         "$type": "color",
-        "$value": "#ee86ab"
+        "$value": "#e57ea3"
       },
       "to": {
         "$type": "color",
@@ -643,7 +643,7 @@
     "violet": {
       "from": {
         "$type": "color",
-        "$value": "#ad97ee"
+        "$value": "#aa94eb"
       },
       "to": {
         "$type": "color",
@@ -653,7 +653,7 @@
     "teal": {
       "from": {
         "$type": "color",
-        "$value": "#5ab9c8"
+        "$value": "#4aaab9"
       },
       "to": {
         "$type": "color",
@@ -663,7 +663,7 @@
     "green": {
       "from": {
         "$type": "color",
-        "$value": "#66bf85"
+        "$value": "#55ae75"
       },
       "to": {
         "$type": "color",
@@ -673,7 +673,7 @@
     "olive": {
       "from": {
         "$type": "color",
-        "$value": "#adad54"
+        "$value": "#a3a34a"
       },
       "to": {
         "$type": "color",
