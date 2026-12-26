@@ -104,6 +104,10 @@
       "$type": "color",
       "$value": "#ff9438"
     },
+    "caution": {
+      "$type": "color",
+      "$value": "#e5b83b"
+    },
     "running": {
       "$type": "color",
       "$value": "#4ba3fb"
