@@ -119,6 +119,11 @@
       "$value": "#f0862a",
       "$description": "需要你处理：圆点"
     },
+    "caution": {
+      "$type": "color",
+      "$value": "#8c6500",
+      "$description": "额度偏高提醒（>70%）"
+    },
     "running": {
       "$type": "color",
       "$value": "#2a8df0",
