@@ -276,7 +276,7 @@
   },
   "size": {
     "row": {
-      "$description": "单行行高：按文件夹、设置分类、菜单",
+      "$description": "单行行高：按项目、设置分类、菜单",
       "desktop": {
         "small": {
           "$type": "dimension",
@@ -338,7 +338,7 @@
       }
     },
     "row-medium": {
-      "$description": "两行行高，小一档：活动视图、“需要你”、稍后提醒和更早里的对话",
+      "$description": "两行行高，小一档：状态视图、“需要你”、稍后提醒和更早里的对话",
       "desktop": {
         "small": {
           "$type": "dimension",
