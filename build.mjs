@@ -106,7 +106,7 @@ function dart() {
   const darkFields = modeFields(dark.tokens);
   const navy = new Map(modeFields(navyFull.tokens));
   const group = (name, start = 1) => light.tokens.filter((token) => token.path[0] === name).map((token) => [camel(token.path.slice(start)), dartValue(token)]);
-  const list = (item) => `[${SIZES.map((size) => dartNumber(item.phone[size].$value)).join(", ")}]`;
+  const list = (item, platform = "phone") => `[${SIZES.map((size) => dartNumber(item[platform][size].$value)).join(", ")}]`;
   const themeKeys = Object.keys(themes.sky.light);
   const theme = (values) => `ThemeColors(${themeKeys.map((key) => `${camel(key.split("."))}: ${dartColor(values[key])}`).join(", ")})`;
   return [
@@ -123,7 +123,10 @@ function dart() {
     "\n/// 一种文字角色。sizes 依次是小、标准、大。\nfinal class TypeToken {\n  const TypeToken(this.sizes, this.weight, this.height);\n  final List<double> sizes;\n  final int weight;\n  final double height;\n}\n",
     dartClass("TypeTokens", Object.entries(primitive.type).map(([name, item]) => [name, `TypeToken(${list(item)}, ${item.weight.$value}, ${item.line.$value})`])),
     "\n/// 手机的尺寸，依次是小、标准、大。",
-    dartClass("SizeTokens", Object.entries(primitive.size).map(([name, item]) => [camel([name]), `<double>${list(item)}`])),
+    dartClass("SizeTokens", [
+      ...Object.entries(primitive.size).map(([name, item]) => [camel([name]), `<double>${list(item)}`]),
+      ["stepRow", `<double>${list(primitive.size.row, "desktop")}`],
+    ]),
     `\n/// 一套内置主题在一种底色下的颜色。\nfinal class ThemeColors {\n  const ThemeColors({${themeKeys.map((key) => `required this.${camel(key.split("."))}`).join(", ")}});\n${themeKeys.map((key) => `  final Color ${camel(key.split("."))};\n`).join("")}}\n`,
     "\n/// 内置主题，sky 是默认。",
     `\nconst builtinThemes = <String, ({ThemeColors light, ThemeColors dark, ThemeColors navy})>{\n${Object.entries(themes).map(([name, item]) => `  '${name}': (light: ${theme(item.light)}, dark: ${theme(item.dark)}, navy: ${theme({ ...item.dark, ...item.navy })}),\n`).join("")}};\n`,
