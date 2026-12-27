@@ -21,11 +21,11 @@
 
 - 里层圆角比外层小一级。
 - 间距只取 `space` 里的 6 个值。图标和文字之间用 8，卡片内边距用 16。设置页的列表卡片，分组标题放在卡片上方外部（`meta`、`text.secondary`），卡片内每行横向内边距 16，行间仅用 `border.subtle` 分隔，不再在卡片内再套一层卡片。
-- 灰底上的卡片没有阴影。背景上的消息和输入区用 `shadow.1`，侧栏、底栏、菜单和悬浮的圆按钮用 `shadow.2`。
+- 灰底上的卡片没有阴影。背景上的消息和输入区用 `shadow.1`，浅色下自己的消息再叠一层 `shadow.mine`（向下 2 px，模糊 7 px，约 15% 不透明度），深色保持单层阴影。侧栏、底栏、菜单和悬浮的圆按钮用 `shadow.2`。
 
 ## 颜色
 
-- `accent.default` 是主要按钮的底，上面放 `accent.text`。强调色的文字和图标用 `accent.link`，在选中底和我的消息上同样要看得清。`accent.vivid` 只给悬浮圆按钮，上面放白色图标。
+- `accent.default` 是主要按钮的底，上面放 `accent.text`。强调色的文字和图标用 `accent.link`，在选中底和我的消息上同样要看得清。浅色气泡里的引用链接、时间和备注与气泡底色的对比度至少为 4.5:1，仅在气泡内调整。`accent.vivid` 只给悬浮圆按钮，上面放白色图标。
 - `surface.selected` 是选中底，`surface.mine` 是我的消息。
 - 状态色固定，主题改不了。橙色只表示需要用户处理，绿色只表示通过或新增。红色只表示失败、删除、额度耗尽临界（>95%）和“完全放手”这一档权限：选中时的图标和文字，以及权限菜单里的这一项，都用 `status.error`。停止并归档、移除、删除这类危险按钮的底用 `status.error-solid`，上面放白字。
 - 额度进度条和数值分 3 档：≤70% 用主题强调色（`accent.link`），>70% 用偏黄色（`status.caution`），>95% 用红色（`status.error`）。桌面端和手机端共用这一套颜色与阈值。
@@ -39,7 +39,7 @@
 - 用户还可以自选强调色，把背景换成纯色或自己的图片。图片只存在本机，可以调淡化程度。
 - 自选的强调色由各端用同一个算法算出其余几种。“调”是每步朝目标色混入 6%，每步取整到 8 位，直到满足条件，最多 100 步：
   1. `accent.default`：把选的颜色朝黑色调，直到和白字的对比度不低于 4.6。
-  2. `surface.selected`：`accent.default` 混入 `surface.sidebar`，浅色 87%，深色 62%。`surface.mine` 同理，浅色 84%，深色 45%。
+  2. `surface.selected`：`accent.default` 混入 `surface.sidebar`，浅色 87%，深色 62%。`surface.mine` 同理，浅色 74%，深色 45%。
   3. `accent.link`：把 `accent.default` 朝黑色（深色时朝白色）调，直到在 `surface.selected`、`surface.raised`、`surface.sidebar`、`surface.app`、`surface.field` 上都不低于 4.6。
   4. `accent.vivid`：`accent.default` 混入 15% 白色，再朝黑色调，直到和白色图标的对比度不低于 3.1。
 - 背景没有图案，只有渐变，写法是：
