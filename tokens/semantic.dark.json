@@ -223,6 +223,16 @@
         "spread": "0px",
         "color": "#00000077"
       }
+    },
+    "mine": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "0px",
+        "spread": "0px",
+        "color": "#00000000"
+      }
     }
   }
 }
