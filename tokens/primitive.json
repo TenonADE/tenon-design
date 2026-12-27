@@ -79,7 +79,7 @@
       }
     },
     "body": {
-      "$description": "正文：消息和助手回复，整段阅读的文字",
+      "$description": "正文：消息和 Agent 回复，整段阅读的文字",
       "desktop": {
         "small": {
           "$type": "dimension",
