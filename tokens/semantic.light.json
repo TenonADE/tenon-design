@@ -18,7 +18,7 @@
     "raised": {
       "$type": "color",
       "$value": "#ffffff",
-      "$description": "卡片、助手回复、输入区"
+      "$description": "卡片、Agent 回复、输入区"
     },
     "field": {
       "$type": "color",
