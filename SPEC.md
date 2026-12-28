@@ -41,8 +41,9 @@
 - 左栏固定宽 320，其中图标栏 52，侧栏 268。侧栏收起后左栏只剩图标栏。右栏占满其余宽度，里面的页面按右栏的宽度排版。
 - 图标栏的按钮 44 × 44，圆角 `radius.md`，间隔 4，图标用 `size.icon-toolbar`。新建用 `accent.default` 底和 `accent.text` 图标。其余没有底，图标用 `text.secondary`，选中时用 `wall.selected` 底和 `text.primary`。
 - “对话”图标右上角的件数高 16，底用 `status.waiting`，数字用 `micro`、字重 600，超过 99 写“99+”，不随系统字号放大。
+- 左栏的搜索框用 `wall.field` 底，有字时右边是清空按钮。
 - 左栏直接在背景上，没有压印。左栏和右栏之间是一条 1 px 的 `wall.line`。
-- 列表里正显示的对话整行用 `wall.selected`。设置里选中的分类在卡片里，用 `surface.selected`。
+- 列表里正显示的对话用 `wall.selected` 底，圆角 `radius.md`，左右各留 4，行间空 1，按压底色的形状相同。缩进只影响行里的内容，不影响底。已归档的行，底不含右边的“恢复”。设置里选中的分类在卡片里，用 `surface.selected`。
 - 右栏没有内容时，提示文字用 `page`，居中偏上。
 
 ## 颜色
