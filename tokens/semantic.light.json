@@ -1,48 +1,14 @@
 {
   "surface": {
-    "app": {
+    "selected": {
       "$type": "color",
-      "$value": "#f1f1f3",
-      "$description": "页面底色，卡片之间露出的部分"
-    },
-    "sidebar": {
-      "$type": "color",
-      "$value": "#ffffff",
-      "$description": "侧栏面板、手机整片列表"
-    },
-    "sunken": {
-      "$type": "color",
-      "$value": "#f6f6f8",
-      "$description": "图标栏"
-    },
-    "raised": {
-      "$type": "color",
-      "$value": "#ffffff",
-      "$description": "卡片、Agent 回复、输入区"
-    },
-    "field": {
-      "$type": "color",
-      "$value": "#f0f1f3",
-      "$description": "搜索框、胶囊、次要按钮"
-    },
-    "code": {
-      "$type": "color",
-      "$value": "#f4f5f7",
-      "$description": "代码块、改动列表"
-    },
-    "glass": {
-      "$type": "color",
-      "$value": "#ffffffd9",
-      "$description": "悬浮在背景上的顶栏、底栏，带模糊"
+      "$value": "#232f3d13",
+      "$description": "选中底：卡片、面板和菜单里的列表行、标签。中性，不随主题变"
     },
     "hover": {
       "$type": "color",
       "$value": "#0000000a",
       "$description": "悬停"
-    },
-    "popover": {
-      "$type": "color",
-      "$value": "{surface.raised}"
     },
     "tooltip": {
       "$type": "color",
@@ -71,8 +37,13 @@
     },
     "tertiary": {
       "$type": "color",
-      "$value": "#666b72",
+      "$value": "#5c626a",
       "$description": "时间、第二行、占位文字"
+    },
+    "mine-secondary": {
+      "$type": "color",
+      "$value": "#454b53",
+      "$description": "我的消息里的次要文字"
     },
     "disabled": {
       "$type": "color",
@@ -87,7 +58,7 @@
     "subtle": {
       "$type": "color",
       "$value": "#00000012",
-      "$description": "仅有的分隔线；卡片不描边"
+      "$description": "分隔线"
     },
     "default": {
       "$type": "color",
@@ -96,6 +67,33 @@
     "strong": {
       "$type": "color",
       "$value": "#00000026"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "#1f2f4112",
+      "$description": "卡片的细边，画在卡片外侧"
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": "#ffffff26",
+      "$description": "卡片、我的消息和新对话按钮顶部内侧的亮边"
+    }
+  },
+  "wall": {
+    "selected": {
+      "$type": "color",
+      "$value": "#ffffff9e",
+      "$description": "选中底：直接在背景上的侧栏和图标栏"
+    },
+    "field": {
+      "$type": "color",
+      "$value": "#ffffff80",
+      "$description": "直接在背景上的搜索框和胶囊"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#1a2f4621",
+      "$description": "直接在背景上的分割线"
     }
   },
   "accent": {
@@ -111,7 +109,7 @@
   "status": {
     "waiting": {
       "$type": "color",
-      "$value": "#ad4b00",
+      "$value": "#984200",
       "$description": "需要你处理：文字"
     },
     "waiting-dot": {
@@ -126,7 +124,7 @@
     },
     "running": {
       "$type": "color",
-      "$value": "#2a8df0",
+      "$value": "#2f7ff0",
       "$description": "正在跑、未读"
     },
     "background": {
@@ -136,7 +134,7 @@
     },
     "error": {
       "$type": "color",
-      "$value": "#bd2f28",
+      "$value": "#b82c26",
       "$description": "失败、删除"
     },
     "error-solid": {
@@ -247,15 +245,16 @@
         "color": "#1020301f"
       }
     },
-    "mine": {
+    "lift": {
       "$type": "shadow",
       "$value": {
         "offsetX": "0px",
-        "offsetY": "2px",
-        "blur": "7px",
-        "spread": "0px",
-        "color": "#11121426"
-      }
+        "offsetY": "6px",
+        "blur": "20px",
+        "spread": "-8px",
+        "color": "#0f2f5038"
+      },
+      "$description": "背景上的卡片，和 shadow.1 叠在一起用"
     }
   }
 }

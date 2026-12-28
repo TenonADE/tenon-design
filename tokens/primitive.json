@@ -616,22 +616,22 @@
     "sm": {
       "$type": "dimension",
       "$value": "6px",
-      "$description": "行内代码、标签、色块"
+      "$description": "行内代码、标签、色块、消息收小的那一角"
     },
     "md": {
       "$type": "dimension",
       "$value": "10px",
-      "$description": "列表行选中底、代码块、输入框"
+      "$description": "列表行选中底、代码块、表单输入框、新对话按钮"
     },
     "lg": {
       "$type": "dimension",
-      "$value": "16px",
-      "$description": "卡片、消息、弹出菜单"
+      "$value": "18px",
+      "$description": "卡片、消息、顶栏、输入框"
     },
     "xl": {
       "$type": "dimension",
       "$value": "22px",
-      "$description": "侧栏面板、底部弹层、输入区"
+      "$description": "托盘、侧边面板、弹窗、弹出菜单、底部弹层"
     },
     "full": {
       "$type": "dimension",
