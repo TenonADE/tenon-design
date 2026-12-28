@@ -122,6 +122,11 @@
       "$value": "#8c6500",
       "$description": "额度偏高提醒（>70%）"
     },
+    "normal": {
+      "$type": "color",
+      "$value": "#2062a4",
+      "$description": "额度正常（≤70%）"
+    },
     "running": {
       "$type": "color",
       "$value": "#2f7ff0",
