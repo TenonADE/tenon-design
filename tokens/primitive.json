@@ -235,7 +235,7 @@
       }
     },
     "micro": {
-      "$description": "角标：手机底栏图标下的文字和数字角标，不用于句子",
+      "$description": "角标：数字和很短的标签，不用于句子",
       "desktop": {
         "small": {
           "$type": "dimension",
@@ -493,7 +493,7 @@
       }
     },
     "icon-nav": {
-      "$description": "导航图标：桌面图标栏、手机底栏",
+      "$description": "导航图标：桌面图标栏",
       "desktop": {
         "small": {
           "$type": "dimension",
