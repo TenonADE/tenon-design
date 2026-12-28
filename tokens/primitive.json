@@ -493,7 +493,7 @@
       }
     },
     "icon-nav": {
-      "$description": "导航图标：桌面图标栏",
+      "$description": "导航图标：桌面图标栏、对话顶栏右侧按钮",
       "desktop": {
         "small": {
           "$type": "dimension",
@@ -657,13 +657,18 @@
     },
     "exec": {
       "$type": "color",
-      "$value": "#5f6b7a",
+      "$value": "#1f9d8a",
       "$description": "运行"
     },
     "think": {
       "$type": "color",
-      "$value": "#9a9fa7",
+      "$value": "#b5860f",
       "$description": "思考"
+    },
+    "other": {
+      "$type": "color",
+      "$value": "#c75f9b",
+      "$description": "其他、切换模式"
     },
     "fail": {
       "$type": "color",
