@@ -4,13 +4,14 @@ Tenon 各端共用的界面规范、设计 token、图标和 Domo 头像。做�
 
 | 格式 | 内容 | 使用方 |
 | --- | --- | --- |
-| `css` | 全部 token 的 CSS 变量，含浅色、深色和三档字号，主题是默认的晴空 | `desktop/src/renderer/styles/tokens.gen.css` |
-| `theme` | 主题文件可以改的 token 和默认值、主题改不了的 token、深蓝底调、内置主题 | `desktop/src/shared/theme-tokens.gen.ts` |
-| `dart` | 浅色、深色、深蓝三套颜色，内置主题，手机的字号和尺寸，圆角、间距、阴影和头像渐变 | `mobile/lib/ui/tokens.gen.dart` |
+| `css` | 全部 token 的 CSS 变量，含浅色、深色和三档字号，主题是默认的淡晴空 | `desktop/src/renderer/styles/tokens.gen.css` |
+| `theme` | 主题文件可以改的 token 和默认值、主题改不了的 token、内置主题的淡和浓 | `desktop/src/shared/theme-tokens.gen.ts` |
+| `dart` | 浅色、深色两套颜色（淡的晴空），内置主题的淡和浓，手机的字号和尺寸，圆角、间距、阴影和头像渐变 | `mobile/lib/ui/tokens.gen.dart` |
 | `icons` | 线条图标的 React 组件 | `desktop/src/renderer/components/ui/icons.gen.tsx` |
 | `icons-dart` | 线条图标的路径数据 | `mobile/` |
 | `objects` | 原样复制 `icons/objects/` 里的彩色图标和清单 | `desktop/src/renderer/assets/objects/`、`mobile/` 的素材目录 |
 | `domo` | 原样复制 `domo/` 里的头像和清单 | `desktop/`、`mobile/` 各自的头像素材目录 |
+| `wall` | 原样复制 `wall/` 里的榫卯压印 | `desktop/`、`mobile/` 各自的压印素材目录 |
 
 生成物提交在使用方的仓库里，这里不存。各端构建和打包只用自己仓库里的文件，不需要检出本仓库；重新生成或检查是否过期时才需要。
 
@@ -21,12 +22,13 @@ Tenon 各端共用的界面规范、设计 token、图标和 Domo 头像。做�
 | `SPEC.md` | 界面规范：这些 token 怎么用 |
 | `tokens/primitive.json` | 不随深浅变的：字号、尺寸、间距、圆角、工具图标色、头像渐变、动画时长、字体 |
 | `tokens/semantic.light.json`、`tokens/semantic.dark.json` | 随深浅变的：按用途命名的颜色和阴影。两份的名字要一致 |
-| `tokens/semantic.navy.json` | 深蓝底调，只写和深色不同的值 |
-| `tokens/themes.json` | 内置主题，写法和主题文件一样。`sky` 是默认，`navy` 只写和 `dark` 不同的值 |
+| `tokens/themes.json` | 内置主题：`<主题>.<soft 或 strong>.<light 或 dark>`，`soft` 是淡（默认），`strong` 是浓。`sky` 是默认主题。每一份的 token 名字要一致，每一项的用途见 `SPEC.md` 的“主题” |
+| `wall/` | 背景的榫卯压印，可平铺的 SVG，按浓淡和深浅各一张：`joint-<soft 或 strong>-<light 或 dark>.svg` |
 | `icons/line.mjs` | 线条图标的定义，说明见下文 |
 | `icons/objects/` | 电脑和项目的彩色图标，说明见下文 |
 | `domo/` | Domo 的内置头像，说明见下文 |
 | `build.mjs` | 生成脚本 |
+| `check.mjs` | 内置主题的对比度检查，`build.mjs` 每次运行都先跑，不合格就报错 |
 
 颜色写 `#rrggbb` 或 `#rrggbbaa`，尺寸写 `px`。字号和尺寸分桌面（`desktop`）和手机（`phone`），各有小、标准、大三档。
 
@@ -36,7 +38,7 @@ Tenon 各端共用的界面规范、设计 token、图标和 Domo 头像。做�
 
 1. 改 `tokens/*.json`，在本仓库提交。
 2. 在 `desktop/` 运行 `pnpm gen`，提交生成物。
-3. 在 `mobile/` 运行 `node ../design/build.mjs dart=lib/ui/tokens.gen.dart`，提交生成物。手机端要用新增的颜色时，再到 `lib/ui/theme.dart` 的 `TenonColors` 里接上。
+3. 在 `mobile/` 运行 `node ../design/build.mjs dart=lib/ui/tokens.gen.dart`，提交生成物。手机端要用新增的颜色时，再到 `lib/ui/theme.dart` 的 `TenonColors` 里接上。内置主题在 `builtinThemes['sky']!.soft.dark.surfaceRaised` 这样的位置，`.soft` 是淡，`.strong` 是浓。
 
 命令末尾加 `--check` 只比较不写文件，生成物过期时退出码为 1。桌面端对应 `pnpm gen:check`。
 

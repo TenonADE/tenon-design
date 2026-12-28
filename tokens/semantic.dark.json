@@ -1,40 +1,12 @@
 {
   "surface": {
-    "app": {
+    "selected": {
       "$type": "color",
-      "$value": "#131517"
-    },
-    "sidebar": {
-      "$type": "color",
-      "$value": "#1a1c1e"
-    },
-    "sunken": {
-      "$type": "color",
-      "$value": "#16181b"
-    },
-    "raised": {
-      "$type": "color",
-      "$value": "#202326"
-    },
-    "field": {
-      "$type": "color",
-      "$value": "#2a2d31"
-    },
-    "code": {
-      "$type": "color",
-      "$value": "#15171a"
-    },
-    "glass": {
-      "$type": "color",
-      "$value": "#24272ad9"
+      "$value": "#ffffff16"
     },
     "hover": {
       "$type": "color",
       "$value": "#ffffff0d"
-    },
-    "popover": {
-      "$type": "color",
-      "$value": "{surface.raised}"
     },
     "tooltip": {
       "$type": "color",
@@ -56,11 +28,15 @@
     },
     "secondary": {
       "$type": "color",
-      "$value": "#a7adb3"
+      "$value": "#b9bec4"
     },
     "tertiary": {
       "$type": "color",
-      "$value": "#92999f"
+      "$value": "#a6acb3"
+    },
+    "mine-secondary": {
+      "$type": "color",
+      "$value": "#dfe3e7"
     },
     "disabled": {
       "$type": "color",
@@ -83,6 +59,28 @@
     "strong": {
       "$type": "color",
       "$value": "#ffffff26"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "#ffffff17"
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": "#ffffff14"
+    }
+  },
+  "wall": {
+    "selected": {
+      "$type": "color",
+      "$value": "#ffffff1c"
+    },
+    "field": {
+      "$type": "color",
+      "$value": "#ffffff14"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#ffffff1a"
     }
   },
   "accent": {
@@ -110,7 +108,7 @@
     },
     "running": {
       "$type": "color",
-      "$value": "#4ba3fb"
+      "$value": "#5b9dff"
     },
     "background": {
       "$type": "color",
@@ -118,7 +116,7 @@
     },
     "error": {
       "$type": "color",
-      "$value": "#ff7b72"
+      "$value": "#ff8d85"
     },
     "error-solid": {
       "$type": "color",
@@ -224,14 +222,14 @@
         "color": "#00000077"
       }
     },
-    "mine": {
+    "lift": {
       "$type": "shadow",
       "$value": {
         "offsetX": "0px",
-        "offsetY": "0px",
-        "blur": "0px",
-        "spread": "0px",
-        "color": "#00000000"
+        "offsetY": "10px",
+        "blur": "28px",
+        "spread": "-10px",
+        "color": "#000000aa"
       }
     }
   }

@@ -1,9 +1,10 @@
 // 由 tokens/*.json（DTCG）和 icons/line.mjs 生成各端用的文件，由各端在自己的仓库里调用：
-//   node ../design/build.mjs css=<路径> theme=<路径> dart=<路径> icons=<路径> icons-dart=<路径> domo=<目录> objects=<目录> [--check]
-// domo 和 objects 是原样复制 domo/ 和 icons/objects/。路径相对当前目录。--check 只比较，不写文件。
+//   node ../design/build.mjs css=<路径> theme=<路径> dart=<路径> icons=<路径> icons-dart=<路径> domo=<目录> objects=<目录> wall=<目录> [--check]
+// domo、objects 和 wall 是原样复制 domo/、icons/objects/ 和 wall/。路径相对当前目录。--check 只比较，不写文件。
 import { cp, readdir, readFile, writeFile } from "node:fs/promises";
 import { basename, join, relative } from "node:path";
 import StyleDictionary from "style-dictionary";
+import { problems } from "./check.mjs";
 import { ICONS, STROKE, TONE_OPACITY } from "./icons/line.mjs";
 
 const NOTE = "由 tenon-design 的 tokens/*.json 生成，请勿手改。";
@@ -11,7 +12,7 @@ const ICON_NOTE = "由 tenon-design 的 icons/line.mjs 生成，请勿手改。"
 const SIZES = ["small", "standard", "large"];
 const read = async (name) => JSON.parse(await readFile(join(import.meta.dirname, "tokens", `${name}.json`), "utf8"));
 
-const [primitive, navyTokens, themes] = await Promise.all(["primitive", "semantic.navy", "themes"].map(read));
+const [primitive, themes] = await Promise.all(["primitive", "themes"].map(read));
 
 /** `{"a.b": value}` 转成 DTCG 的嵌套写法。主题里只有颜色。 */
 function nested(values) {
@@ -26,11 +27,11 @@ function nested(values) {
 const isPrimitive = (token) => token.filePath && basename(token.filePath) === "primitive.json";
 const isScale = (token) => ["type", "size"].includes(token.path[0]);
 
-// 默认主题是晴空，它的取值和 semantic 一起组成完整的一套。
-async function build(theme, selector, filter, tone) {
+// 默认主题是淡的晴空，它的取值和 semantic 一起组成完整的一套。
+async function build(mode, selector, filter) {
   const sd = new StyleDictionary({
-    source: ["primitive", `semantic.${theme}`, ...(tone ? [`semantic.${tone}`] : [])].map((name) => join(import.meta.dirname, "tokens", `${name}.json`)),
-    tokens: nested({ ...themes.sky[theme], ...(tone && themes.sky[tone]) }),
+    source: ["primitive", `semantic.${mode}`].map((name) => join(import.meta.dirname, "tokens", `${name}.json`)),
+    tokens: nested(themes.sky.soft[mode]),
     usesDtcg: true,
     log: { verbosity: "silent", warnings: "disabled" },
     platforms: {
@@ -55,10 +56,13 @@ async function build(theme, selector, filter, tone) {
 
 const light = await build("light", ":root", (token) => !isScale(token));
 const dark = await build("dark", ["@media (prefers-color-scheme: dark)", ":root"], (token) => !isPrimitive(token));
-const navyFull = await build("dark", ":root", undefined, "navy");
-// 深蓝底调只写和石墨不同的值，其余沿用深色。
-const navyOverrides = Object.entries(navyTokens).flatMap(([group, items]) =>
-  Object.entries(items).map(([key, { $value }]) => [`${group}.${key}`, $value]));
+
+const failed = Object.entries(themes).flatMap(([id, tones]) => Object.entries(tones).flatMap(([tone, modes]) =>
+  Object.entries({ light, dark }).flatMap(([mode, { tokens }]) => {
+    const fixed = Object.fromEntries(tokens.map((token) => [token.path.join("."), token.$value]));
+    return problems(`${id} ${tone} ${mode}`, mode === "dark", (name) => modes[mode][name] ?? fixed[name]);
+  })));
+if (failed.length) throw new Error(`内置主题不合格：\n${failed.join("\n")}`);
 
 /** 桌面的字号和尺寸，随 <html data-size> 换档，不写时是标准。 */
 function scaleCss(size) {
@@ -83,8 +87,7 @@ function themeTs() {
   return [
     `// ${NOTE}\n// 主题文件可以改的 token。\n${value("themeTokens", pairs(isThemeable))}`,
     `// 主题改不了的 token：状态、工具和头像颜色，阴影，全圆角。\n${value("fixedTokens", pairs(isFixed))}`,
-    `// 深蓝底调，盖在深色上面。\n${value("navyTokens", Object.fromEntries(navyOverrides))}`,
-    `// 内置主题，sky 是默认。navy 盖在 dark 上面，只在深蓝底调时用。\n${value("builtinThemes", themes)}`,
+    `// 内置主题，sky 是默认。每套有淡（soft，默认）和浓（strong）。\n${value("builtinThemes", themes)}`,
   ].join("\n");
 }
 
@@ -98,25 +101,22 @@ const dartClass = (name, fields) =>
 function dartValue({ $type, $value, original }) {
   if ($type === "color") return dartColor($value);
   if ($type !== "shadow") return dartNumber($value);
-  const { offsetX, offsetY, blur, color } = original.$value;
-  return `BoxShadow(offset: Offset(${dartNumber(offsetX)}, ${dartNumber(offsetY)}), blurRadius: ${dartNumber(blur)}, color: ${dartColor(color)})`;
+  const { offsetX, offsetY, blur, spread, color } = original.$value;
+  return `BoxShadow(offset: Offset(${dartNumber(offsetX)}, ${dartNumber(offsetY)}), blurRadius: ${dartNumber(blur)}, spreadRadius: ${dartNumber(spread)}, color: ${dartColor(color)})`;
 }
 
 function dart() {
   const fields = (tokens) => tokens.map((token) => [camel(token.path), dartValue(token)]);
   const modeFields = (tokens) => fields(tokens.filter((token) => !isPrimitive(token)));
-  const darkFields = modeFields(dark.tokens);
-  const navy = new Map(modeFields(navyFull.tokens));
   const group = (name, start = 1) => light.tokens.filter((token) => token.path[0] === name).map((token) => [camel(token.path.slice(start)), dartValue(token)]);
   const list = (item, platform = "phone") => `[${SIZES.map((size) => dartNumber(item[platform][size].$value)).join(", ")}]`;
-  const themeKeys = Object.keys(themes.sky.light);
+  const themeKeys = Object.keys(themes.sky.soft.light);
   const theme = (values) => `ThemeColors(${themeKeys.map((key) => `${camel(key.split("."))}: ${dartColor(values[key])}`).join(", ")})`;
+  const tone = ({ light, dark }) => `(light: ${theme(light)}, dark: ${theme(dark)})`;
   return [
     `// ${NOTE}\n// dart format off\nimport 'package:flutter/painting.dart';\n`,
     dartClass("LightTokens", modeFields(light.tokens)),
-    dartClass("DarkTokens", darkFields),
-    "\n/// 深蓝底调，名字和 [DarkTokens] 相同。",
-    dartClass("NavyTokens", [...navy]),
+    dartClass("DarkTokens", modeFields(dark.tokens)),
     dartClass("RadiusTokens", fields(light.tokens.filter((token) => token.path[0] === "radius"))),
     dartClass("SpaceTokens", fields(light.tokens.filter((token) => token.path[0] === "space"))),
     dartClass("ToolTokens", group("tool")),
@@ -129,9 +129,10 @@ function dart() {
       ...Object.entries(primitive.size).map(([name, item]) => [camel([name]), `<double>${list(item)}`]),
       ["stepRow", `<double>${list(primitive.size.row, "desktop")}`],
     ]),
-    `\n/// 一套内置主题在一种底色下的颜色。\nfinal class ThemeColors {\n  const ThemeColors({${themeKeys.map((key) => `required this.${camel(key.split("."))}`).join(", ")}});\n${themeKeys.map((key) => `  final Color ${camel(key.split("."))};\n`).join("")}}\n`,
-    "\n/// 内置主题，sky 是默认。",
-    `\nconst builtinThemes = <String, ({ThemeColors light, ThemeColors dark, ThemeColors navy})>{\n${Object.entries(themes).map(([name, item]) => `  '${name}': (light: ${theme(item.light)}, dark: ${theme(item.dark)}, navy: ${theme({ ...item.dark, ...item.navy })}),\n`).join("")}};\n`,
+    `\n/// 一套内置主题在一种浓淡、一种深浅下的颜色。\nfinal class ThemeColors {\n  const ThemeColors({${themeKeys.map((key) => `required this.${camel(key.split("."))}`).join(", ")}});\n${themeKeys.map((key) => `  final Color ${camel(key.split("."))};\n`).join("")}}\n`,
+    "\ntypedef ThemeTone = ({ThemeColors light, ThemeColors dark});\n",
+    "\n/// 内置主题，sky 是默认。每套有淡（soft，默认）和浓（strong）。[LightTokens] 和 [DarkTokens] 里是淡的 sky。",
+    `\nconst builtinThemes = <String, ({ThemeTone soft, ThemeTone strong})>{\n${Object.entries(themes).map(([name, { soft, strong }]) => `  '${name}': (soft: ${tone(soft)}, strong: ${tone(strong)}),\n`).join("")}};\n`,
   ].join("");
 }
 
@@ -202,7 +203,7 @@ const formats = {
 };
 
 /** 原样复制的目录。 */
-const folders = { domo: "domo", objects: "icons/objects" };
+const folders = { domo: "domo", objects: "icons/objects", wall: "wall" };
 
 async function sameFolder(from, to) {
   const files = (await readdir(from, { recursive: true, withFileTypes: true }))
