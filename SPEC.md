@@ -51,13 +51,16 @@
 ## 颜色
 
 - `accent.default` 是主要按钮的底，上面放 `accent.text`。强调色的文字和图标用 `accent.link`，在卡片、背景和 `accent.tint` 上都要看得清。浅色气泡里的引用链接和备注与气泡底色的对比度至少为 4.5:1，仅在气泡内调整。`accent.vivid` 只给悬浮圆按钮，上面放白色图标。
-- 主题色只用在主要按钮、链接和自己的消息上。
-- 选中用中性底，不用主题色：卡片、面板和菜单里用 `surface.selected`，直接在背景上的列表行、标签和图标栏用 `wall.selected`。背景上的搜索框和选电脑的胶囊用 `wall.field`，分割线用 `wall.line`。
-- 主题色的淡底是 `accent.tint`，只给图标圆底和链接标签，不表示选中。
+- 强调色只用在四类地方：能点的（主要按钮、链接、文字按钮）、选中的标记（开关、勾、单选、滑块、焦点框、选中圈）、行内代码、用量热力图。另外，搜索命中、拖放区、上传进度和卡片的图标圆底可以用它的淡底。小标题、“推荐”“当前”这类小标签和状态都不用。
+- 自己的消息的底跟主题，自选强调色时不变；里面的链接和 @搭档 跟强调色，再调到看得清。
+- 行内代码的字是 `accent.link` 混入 25% `text.primary`，底是 12% 不透明度的 `accent.link`。链接里的行内代码跟链接同色。代码块不用强调色。
+- 热力图从少到多是同一个强调色，只分深浅。
+- 选中用中性底，不用强调色：卡片、面板和菜单里用 `surface.selected`，直接在背景上的列表行、标签和图标栏用 `wall.selected`。背景上的搜索框和选电脑的胶囊用 `wall.field`，分割线用 `wall.line`。
+- 强调色的淡底是 `accent.tint`，不表示选中。
 - 自己的消息从 `surface.mine-top` 到 `surface.mine` 由上往下渐变，里面的次要文字用 `text.mine-secondary`。
 - 状态色固定，不随主题和浓淡变。橙色只表示需要用户处理，绿色只表示通过或新增。红色只表示失败、删除、额度耗尽临界（>95%）和“完全放手”这一档权限：选中时的图标和文字，以及权限菜单里的这一项，都用 `status.error`。停止并归档、移除、删除这类危险按钮的底用 `status.error-solid`，上面放白字。
-- 额度进度条和数值分 3 档：≤70% 用主题强调色（`accent.link`），>70% 用偏黄色（`status.caution`），>95% 用红色（`status.error`）。桌面端和手机端共用这一套颜色与阈值。
-- `status.running`、`status.background`、`status.unread` 和 `status.waiting-dot` 只画图形，不写字。
+- 额度进度条和数值分 3 档：≤70% 用固定的蓝色（`status.normal`），>70% 用偏黄色（`status.caution`），>95% 用红色（`status.error`）。桌面端和手机端共用这一套颜色与阈值。
+- “进行中”的图形用 `status.running`，文字用中性色。`status.running`、`status.background`、`status.unread` 和 `status.waiting-dot` 只画图形，不写字。
 - 工具图标是圆底加图标，用户可以选彩色（默认）或灰色，收起和展开后一起变。彩色是 `tool` 颜色的圆底加白色图标，不随主题变。运行用青绿 `tool.exec`，思考用暗黄 `tool.think`，其他和切换模式用玫紫 `tool.other`。灰色是 `surface.field` 圆底加 `text.secondary` 图标。失败的那一步两种下都是 `tool.fail` 圆底加白色图标。
 
 ## 过程行
@@ -80,11 +83,13 @@
 - 一份主题包含背景、卡片等底色、强调色和我的消息，写在 `tokens/themes.json` 的 `<主题>.<soft|strong>.<light|dark>`。底色随主题带一点色相，浅色卡片始终是白色。文字、选中底、边和状态色各主题共用。
 - 导入的主题没有浓档时固定用淡，“浓淡”选项不可改。
 - 用户还可以自选强调色，把背景换成纯色或自己的图片。图片只存在本机，可以调淡化程度。
+- 强调色是每台设备自己的设置，不同步，各端可以不一样。
 - 自选的强调色由各端用同一个算法算出其余几种。“调”是每步朝目标色混入 6%，每步取整到 8 位，直到满足条件，最多 100 步：
   1. `accent.default`：把选的颜色朝黑色调，直到和白字的对比度不低于 4.6。
-  2. `accent.tint`：`accent.default` 混入 `surface.sidebar`，浅色 87%，深色 62%。`surface.mine` 同理，浅色 74%，深色 45%。`surface.mine-top` 是 `surface.mine` 混入 10% 白色。
+  2. `accent.tint`：`accent.default` 混入 `surface.sidebar`，浅色 87%，深色 62%。
   3. `accent.link`：把 `accent.default` 朝黑色（深色时朝白色）调，直到在 `accent.tint`、`surface.raised`、`surface.sidebar`、`surface.app`、`surface.field` 上都不低于 4.6。
   4. `accent.vivid`：`accent.default` 混入 15% 白色，再朝黑色调，直到和白色图标的对比度不低于 3.1。
+- 导入的主题只写了 `accent.default`、没写我的消息时，`surface.mine` 由它混入 `surface.sidebar` 得到，浅色 74%，深色 45%。`surface.mine-top` 是 `surface.mine` 混入 10% 白色。
 - 背景是四角渐变，四角亮度接近，只小幅转色相，写法是：
 
 ```css

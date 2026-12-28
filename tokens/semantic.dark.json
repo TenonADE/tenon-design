@@ -106,6 +106,10 @@
       "$type": "color",
       "$value": "#e5b83b"
     },
+    "normal": {
+      "$type": "color",
+      "$value": "#93c2f7"
+    },
     "running": {
       "$type": "color",
       "$value": "#5b9dff"
