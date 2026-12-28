@@ -71,33 +71,49 @@ radial-gradient(85% 85% at 100% 100%, <wall.bottom-right>, transparent 72%),
 
 ## 图标
 
-用 [Phosphor](https://phosphoricons.com)（MIT），平时用 regular，选中、彩色底上和工具图标用 fill。Agent 用各自的商标图形。
+两套，都在 [`icons/`](icons/)，各端用生成的文件，不另外引入图标库。Agent 用各自的商标图形。
+
+**线条图标**用在按钮、导航和状态上，定义在 `icons/line.mjs`。
+
+- 画在 24 网格里，内容占 3～21，圆头圆角，只描边，颜色跟随文字。新图标照这个画法补。
+- 线宽按图标的实际像素定：0.6 px 加边长的 5%，12 px 是 1.2，16 px 是 1.4，20 px 是 1.6。缩小图标时不能把线一起缩细。
+- 选中时加一层同色的淡底，不透明度 20%，不换成实心图标。只有停止按钮和行尾的置顶标记填实，它们表示状态，不是选中。
+- 侧栏的“对话”用气泡 `Chats`，思考用灯泡 `Lightbulb`。
+
+**彩色图标**只用来表示电脑和项目，是 `icons/objects/` 里 96×96 的透明 PNG。
+
+- 列表和按钮里按所在位置的图标尺寸居中放大到 1.16 倍，不改变排版占位。
+- 图标自带颜色，不能选颜色，也不随主题变。以前给图标选过的颜色（`icon.color`）不显示。
+- 可选的图标见下表，电脑 23 个，项目 90 个。选择界面按表里的类别分组，每个图标用中英文名称作提示和读屏文字，名称和分组都读 `icons/objects/manifest.json`。
+- 查找时不分电脑和项目：以前存下的名字不在自己那一类里，也照常显示。不认识的名字按没选过处理。
+- 没选过时，项目显示文件夹，展开时显示打开的文件夹。电脑按类型显示，没有类型数据的，本机显示笔记本，其他电脑显示服务器。
+- 名字存进用户数据，发布后不能改，也不能删。
+
+| 类别 | 图标 |
+| --- | --- |
+| 电脑 | `laptop` 笔记本、`studio` 小型工作站、`mini-pc` 迷你主机、`mini-stack` 叠放的迷你主机、`desktop` 台式机、`imac` 一体机、`ultrawide` 带鱼屏、`pc` 带键盘的电脑、`tower` 塔式机箱、`retro` 复古电脑、`server` 服务器、`rack` 机柜、`nas` 网络存储、`router` 路由器、`cloud-server` 云服务器、`container` 容器、`chip` 芯片、`board` 开发板、`dish` 卫星天线、`handheld` 掌机、`fold` 折叠设备、`phone` 手机、`tablet` 平板 |
+| 开发 | `code` 代码、`terminal` 终端、`database` 数据库、`cube` 立方体、`package` 包裹、`cloud` 云、`globe` 地球、`search` 放大镜、`robot` 机器人、`shield` 盾牌、`lock` 锁、`key` 钥匙 |
+| 文件和办公 | `folder` 文件夹、`folder-open` 打开的文件夹、`document` 文档、`book` 书、`pencil` 铅笔、`calendar` 日历、`briefcase` 公文包、`mail` 邮件、`chat` 聊天、`calculator` 计算器、`chart` 图表、`pie` 饼图 |
+| 设计和制作 | `lightbulb` 灯泡、`flask` 烧瓶、`palette` 调色板、`brush` 刷子、`wrench` 扳手、`hammer` 锤子、`planer` 刨子、`dovetail` 燕尾榫、`joint` 榫卯 |
+| 商业 | `shop` 购物袋、`store` 店铺、`cart` 购物车、`megaphone` 喇叭、`card` 银行卡、`coins` 硬币、`bank` 银行、`office` 办公楼、`factory` 工厂 |
+| 影音和娱乐 | `camera` 相机、`film` 影片、`tv` 电视、`music` 音乐、`guitar` 吉他、`headphones` 耳机、`mic` 麦克风、`game` 游戏、`dice` 骰子、`puzzle` 拼图、`ball` 足球 |
+| 生活 | `house` 房子、`gift` 礼物、`coffee` 咖啡、`apple` 苹果、`umbrella` 雨伞、`graduation` 学士帽、`pill` 药、`stethoscope` 听诊器、`heart` 心、`star` 星星、`trophy` 奖杯、`crown` 王冠 |
+| 出行 | `rocket` 火箭、`airplane` 飞机、`plane` 纸飞机、`car` 汽车、`bike` 自行车、`compass` 指南针、`anchor` 锚、`pin` 地点 |
+| 动物和自然 | `cat` 猫、`dog` 狗、`rabbit` 兔子、`fish` 鱼、`whale` 鲸鱼、`paw` 爪印、`leaf` 叶子、`plant` 盆栽、`tree` 树、`mushroom` 蘑菇、`mountain` 山、`sun` 太阳、`moon` 月亮、`snowflake` 雪花、`flame` 火焰、`ghost` 幽灵、`alien` 外星人 |
 
 ## 项目头像
 
 只用在两行列表和任务页顶栏。圆形，右下角嵌 Agent 图标，图标外圈用所在底色隔开。
 
 - 没改过时显示字母：取项目名最后一段的前两个字母，中文名取第一个字。`tenon-desktop` 是 De，`tenon` 是 Te。
-- 可以改成文字（最多两个字）、内置图标、表情或图片。
-- 背景是 `avatar` 的 8 种渐变。默认按项目文件夹名自动分配，各端一致，换主题和改显示名都不变，算法见下。用户也可以指定。只看 `Project.color`，以前存在图标里的颜色（`icon.color`）不用。
-- 文字和图标是白色，压在渐变上。表情换成同色的淡底（`avatar.<颜色>.tint`）。图片铺满，不用背景色。
+- 可以改成文字（最多两个字）、彩色图标、表情或图片。
+- 字母和文字是白色，压在 `avatar` 的 8 种渐变上。渐变按项目文件夹名自动分配，用户不能指定，各端一致，换主题和改显示名都不变，算法见下。以前选过的颜色（`Project.color`）不显示。
+- 彩色图标直接显示，边长是头像的 62%，底用 `surface.field`，不用渐变。
+- 表情用同一种自动分配的颜色的淡底（`avatar.<颜色>.tint`）。图片铺满，不用背景色。
 - 图片裁成正方形，压成边长不超过 256、不超过 64 KB，格式是 WebP、JPEG 或 PNG。
 - 单行列表里不放字母：表情和图标直接显示，图片显示成小圆图，文字头像和没改过的显示文件夹图标。
 - Domo 用自己的内置形象，同样是圆形，不带 Agent 图标。
 
 自动分配颜色：取项目文件夹名的 UTF-8 字节，按 32 位 FNV-1a 算出无符号整数，取最高 3 位（0–7），依次对应 `blue`、`indigo`、`pink`、`violet`、`teal`、`green`、`olive`、`slate`。
-
-可选的内置图标如下，左边是存进用户数据的名字，发布后不能改，右边是 Phosphor 的图标。以前存下的 `laptop`、`mini-pc` 照常显示，不再列为项目的选项。
-
-| 名字 | 图标 | 名字 | 图标 | 名字 | 图标 |
-| --- | --- | --- | --- | --- | --- |
-| `code` | code | `cloud` | cloud | `music` | music-notes |
-| `terminal` | terminal-window | `chart` | chart-bar | `game` | game-controller |
-| `globe` | globe | `shield` | shield-check | `shop` | shopping-bag |
-| `phone` | device-mobile | `wrench` | wrench | `flask` | flask |
-| `desktop` | monitor | `book` | book-open | `lightbulb` | lightbulb |
-| `server` | hard-drives | `document` | file-text | `rocket` | rocket-launch |
-| `database` | database | `palette` | palette | `heart` | heart |
-| `cube` | cube | `camera` | camera | `house` | house |
 
 可选的表情：📊 📝 📚 💰 🛒 📷 🎨 🎮 🎵 🌐 📱 🤖 🧪 🔧 🚀 🏠 🔒 🌱 💡 ⭐ 🐳 🍀 🔥 🎯，也可以自己输入一个。

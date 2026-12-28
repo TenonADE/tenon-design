@@ -435,37 +435,6 @@
       "desktop": {
         "small": {
           "$type": "dimension",
-          "$value": "14px"
-        },
-        "standard": {
-          "$type": "dimension",
-          "$value": "14px"
-        },
-        "large": {
-          "$type": "dimension",
-          "$value": "16px"
-        }
-      },
-      "phone": {
-        "small": {
-          "$type": "dimension",
-          "$value": "18px"
-        },
-        "standard": {
-          "$type": "dimension",
-          "$value": "18px"
-        },
-        "large": {
-          "$type": "dimension",
-          "$value": "20px"
-        }
-      }
-    },
-    "icon-toolbar": {
-      "$description": "工具栏图标：顶栏、输入框",
-      "desktop": {
-        "small": {
-          "$type": "dimension",
           "$value": "16px"
         },
         "standard": {
@@ -492,8 +461,8 @@
         }
       }
     },
-    "icon-nav": {
-      "$description": "导航图标：桌面图标栏、手机底栏",
+    "icon-toolbar": {
+      "$description": "工具栏图标：顶栏、输入框",
       "desktop": {
         "small": {
           "$type": "dimension",
@@ -523,34 +492,65 @@
         }
       }
     },
-    "indent": {
-      "$description": "每层缩进：下一层图标对齐上一层文字",
+    "icon-nav": {
+      "$description": "导航图标：桌面图标栏、手机底栏",
       "desktop": {
         "small": {
           "$type": "dimension",
-          "$value": "22px"
+          "$value": "20px"
         },
         "standard": {
           "$type": "dimension",
-          "$value": "22px"
+          "$value": "20px"
         },
         "large": {
           "$type": "dimension",
-          "$value": "25px"
+          "$value": "22px"
         }
       },
       "phone": {
         "small": {
           "$type": "dimension",
-          "$value": "28px"
+          "$value": "24px"
         },
         "standard": {
           "$type": "dimension",
-          "$value": "28px"
+          "$value": "24px"
         },
         "large": {
           "$type": "dimension",
-          "$value": "31px"
+          "$value": "26px"
+        }
+      }
+    },
+    "indent": {
+      "$description": "每层缩进：下一层图标对齐上一层文字",
+      "desktop": {
+        "small": {
+          "$type": "dimension",
+          "$value": "24px"
+        },
+        "standard": {
+          "$type": "dimension",
+          "$value": "24px"
+        },
+        "large": {
+          "$type": "dimension",
+          "$value": "27px"
+        }
+      },
+      "phone": {
+        "small": {
+          "$type": "dimension",
+          "$value": "30px"
+        },
+        "standard": {
+          "$type": "dimension",
+          "$value": "30px"
+        },
+        "large": {
+          "$type": "dimension",
+          "$value": "33px"
         }
       }
     },

@@ -1,12 +1,15 @@
 # tenon-design
 
-Tenon 各端共用的界面规范、设计 token 和 Domo 头像。做界面前先读[界面规范](SPEC.md)。`tokens/*.json`（DTCG 格式）是唯一来源，`build.mjs` 用 Style Dictionary 从它生成各端的文件：
+Tenon 各端共用的界面规范、设计 token、图标和 Domo 头像。做界面前先读[界面规范](SPEC.md)。`tokens/*.json`（DTCG 格式）和 `icons/` 是唯一来源，`build.mjs` 从它们生成各端的文件：
 
 | 格式 | 内容 | 使用方 |
 | --- | --- | --- |
 | `css` | 全部 token 的 CSS 变量，含浅色、深色和三档字号，主题是默认的晴空 | `desktop/src/renderer/styles/tokens.gen.css` |
 | `theme` | 主题文件可以改的 token 和默认值、主题改不了的 token、深蓝底调、内置主题 | `desktop/src/shared/theme-tokens.gen.ts` |
 | `dart` | 浅色、深色、深蓝三套颜色，内置主题，手机的字号和尺寸，圆角、间距、阴影和头像渐变 | `mobile/lib/ui/tokens.gen.dart` |
+| `icons` | 线条图标的 React 组件 | `desktop/src/renderer/components/ui/icons.gen.tsx` |
+| `icons-dart` | 线条图标的路径数据 | `mobile/` |
+| `objects` | 原样复制 `icons/objects/` 里的彩色图标和清单 | `desktop/src/renderer/assets/objects/`、`mobile/` 的素材目录 |
 | `domo` | 原样复制 `domo/` 里的头像和清单 | `desktop/`、`mobile/` 各自的头像素材目录 |
 
 生成物提交在使用方的仓库里，这里不存。各端构建和打包只用自己仓库里的文件，不需要检出本仓库；重新生成或检查是否过期时才需要。
@@ -20,6 +23,8 @@ Tenon 各端共用的界面规范、设计 token 和 Domo 头像。做界面前�
 | `tokens/semantic.light.json`、`tokens/semantic.dark.json` | 随深浅变的：按用途命名的颜色和阴影。两份的名字要一致 |
 | `tokens/semantic.navy.json` | 深蓝底调，只写和深色不同的值 |
 | `tokens/themes.json` | 内置主题，写法和主题文件一样。`sky` 是默认，`navy` 只写和 `dark` 不同的值 |
+| `icons/line.mjs` | 线条图标的定义，说明见下文 |
+| `icons/objects/` | 电脑和项目的彩色图标，说明见下文 |
 | `domo/` | Domo 的内置头像，说明见下文 |
 | `build.mjs` | 生成脚本 |
 
@@ -34,6 +39,23 @@ Tenon 各端共用的界面规范、设计 token 和 Domo 头像。做界面前�
 3. 在 `mobile/` 运行 `node ../design/build.mjs dart=lib/ui/tokens.gen.dart`，提交生成物。手机端要用新增的颜色时，再到 `lib/ui/theme.dart` 的 `TenonColors` 里接上。
 
 命令末尾加 `--check` 只比较不写文件，生成物过期时退出码为 1。桌面端对应 `pnpm gen:check`。
+
+## 图标
+
+用法和画法见[界面规范](SPEC.md#图标)。
+
+**线条图标**在 `icons/line.mjs`，每项是 `[主形状, 细节, 实心点, 选中时的淡底]`，值是 24×24 网格里的 SVG 路径。没写淡底时用主形状，只有线条、没有主形状的图标没有淡底。
+
+- 桌面端生成 `XxxIcon` 组件。默认和文字一样大，用 `size-*` 类名改大小，线宽随实际大小算。选中传 `weight="fill"`。
+- 手机端生成 `LineIcons.xxx`，类型是 `LineIconData`：`line` 描边，`dots` 填实，`tone` 是选中时的淡底，不透明度为 `LineIconData.toneOpacity`，没有的是空字符串。线宽用 `LineIconData.strokeWidth(边长)`，单位是逻辑像素，路径缩放后再按它描边。
+
+**彩色图标**在 `icons/objects/<名字>.png`，96×96，透明底。`manifest.json` 记录名称和分组：`computers` 是电脑可选的图标，`projects` 是项目可选的图标，分成几组，每组的 `items` 和 `computers` 写法相同，`name` 是文件名，`zh`、`en` 是名称。名字存进用户数据，发布后不能改，也不能删。
+
+改了图标后，桌面端在 `desktop/` 运行 `pnpm gen`。手机端在 `mobile/` 运行下面的命令，路径由手机端定：
+
+```sh
+node ../design/build.mjs icons-dart=<Dart 文件> objects=<素材目录>
+```
 
 ## Domo 头像
 

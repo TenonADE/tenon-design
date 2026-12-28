@@ -1,11 +1,13 @@
-// 由 tokens/*.json（DTCG）生成各端用的文件，由各端在自己的仓库里调用：
-//   node ../design/build.mjs css=<路径> theme=<路径> dart=<路径> domo=<目录> [--check]
-// domo 是原样复制 domo/ 里的头像。路径相对当前目录。--check 只比较，不写文件。
+// 由 tokens/*.json（DTCG）和 icons/line.mjs 生成各端用的文件，由各端在自己的仓库里调用：
+//   node ../design/build.mjs css=<路径> theme=<路径> dart=<路径> icons=<路径> icons-dart=<路径> domo=<目录> objects=<目录> [--check]
+// domo 和 objects 是原样复制 domo/ 和 icons/objects/。路径相对当前目录。--check 只比较，不写文件。
 import { cp, readdir, readFile, writeFile } from "node:fs/promises";
 import { basename, join, relative } from "node:path";
 import StyleDictionary from "style-dictionary";
+import { ICONS, STROKE, TONE_OPACITY } from "./icons/line.mjs";
 
 const NOTE = "由 tenon-design 的 tokens/*.json 生成，请勿手改。";
+const ICON_NOTE = "由 tenon-design 的 icons/line.mjs 生成，请勿手改。";
 const SIZES = ["small", "standard", "large"];
 const read = async (name) => JSON.parse(await readFile(join(import.meta.dirname, "tokens", `${name}.json`), "utf8"));
 
@@ -133,33 +135,95 @@ function dart() {
   ].join("");
 }
 
+const lineIcons = Object.entries(ICONS).map(([name, [shape, detail, dots = "", tone = shape]]) => ({ name, line: shape + detail, dots, tone }));
+
+/** 桌面的线条图标。容器单位取的是图标自己的边长，线宽随它算。 */
+function iconsTsx() {
+  const args = ({ line, dots, tone }) => [line, dots, tone].map((path) => JSON.stringify(path)).join(", ");
+  return `// ${ICON_NOTE}
+import type { ReactElement, SVGProps } from "react";
+
+export type IconWeight = "regular" | "fill";
+export interface IconProps extends SVGProps<SVGSVGElement> {
+  /** fill 是选中，多一层淡底。 */
+  weight?: IconWeight;
+}
+export type Icon = (props: IconProps) => ReactElement;
+
+const make = (line: string, dots: string, tone: string): Icon => function LineIcon({ weight, style, ...rest }) {
+  return (
+    <svg
+      viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"
+      style={{ containerType: "inline-size", ...style }} {...rest}
+    >
+      {weight === "fill" && tone && <path d={tone} fill="currentColor" stroke="none" opacity={${TONE_OPACITY}} />}
+      {line && <path d={line} style={{ vectorEffect: "non-scaling-stroke", strokeWidth: "calc(${STROKE.base}px + ${STROKE.scale * 100}cqw)" }} />}
+      {dots && <path d={dots} fill="currentColor" stroke="none" />}
+    </svg>
+  );
+};
+
+${lineIcons.map((icon) => `export const ${icon.name}Icon = /* @__PURE__ */ make(${args(icon)});\n`).join("")}`;
+}
+
+/** 手机的线条图标，只有路径数据，由手机端绘制。 */
+const iconsDart = () => `// ${ICON_NOTE}
+// dart format off
+
+/// 一个线条图标，坐标在 24×24 的网格里，三项都是 SVG 路径，没有的是空字符串。
+final class LineIconData {
+  const LineIconData(this.line, this.dots, this.tone);
+
+  /// 描边，圆头圆角，线宽见 [strokeWidth]。
+  final String line;
+
+  /// 填实的点，和描边同色。
+  final String dots;
+
+  /// 选中时垫在下面的淡底，同色，不透明度 [toneOpacity]。
+  final String tone;
+
+  static const toneOpacity = ${TONE_OPACITY};
+
+  /// 图标边长为 size 时的线宽，都是逻辑像素，不随图标一起缩放。
+  static double strokeWidth(double size) => ${STROKE.base} + size * ${STROKE.scale};
+}
+
+abstract final class LineIcons {
+${lineIcons.map(({ name, line, dots, tone }) => `  static const ${name[0].toLowerCase()}${name.slice(1)} = LineIconData('${line}', '${dots}', '${tone}');\n`).join("")}}
+`;
+
 const formats = {
+  icons: iconsTsx,
+  "icons-dart": iconsDart,
   css: () => [`/* ${NOTE} */`, light.css, ...["standard", "small", "large"].map(scaleCss), dark.css].join("\n"),
   theme: themeTs,
   dart,
 };
 
-const domo = join(import.meta.dirname, "domo");
+/** 原样复制的目录。 */
+const folders = { domo: "domo", objects: "icons/objects" };
 
-async function sameDomo(path) {
-  const files = (await readdir(domo, { recursive: true, withFileTypes: true }))
-    .filter((entry) => entry.isFile()).map((entry) => relative(domo, join(entry.parentPath, entry.name)));
+async function sameFolder(from, to) {
+  const files = (await readdir(from, { recursive: true, withFileTypes: true }))
+    .filter((entry) => entry.isFile()).map((entry) => relative(from, join(entry.parentPath, entry.name)));
   const same = await Promise.all(files.map(async (file) =>
-    (await readFile(join(domo, file))).equals(await readFile(join(path, file)).catch(() => Buffer.alloc(0)))));
+    (await readFile(join(from, file))).equals(await readFile(join(to, file)).catch(() => Buffer.alloc(0)))));
   return same.every(Boolean);
 }
 
 const args = process.argv.slice(2);
 for (const arg of args.filter((item) => item !== "--check")) {
   const [format, path] = arg.split("=");
-  if (format === "domo") {
+  if (folders[format]) {
+    const from = join(import.meta.dirname, folders[format]);
     if (!args.includes("--check")) {
-      await cp(domo, path, { recursive: true });
+      await cp(from, path, { recursive: true });
       console.log(`已复制 ${path}`);
-    } else if (await sameDomo(path)) {
+    } else if (await sameFolder(from, path)) {
       console.log(`${path} 已是最新`);
     } else {
-      console.error(`${path} 与 tenon-design 的 domo/ 不一致，请重新复制`);
+      console.error(`${path} 与 tenon-design 的 ${folders[format]}/ 不一致，请重新复制`);
       process.exitCode = 1;
     }
     continue;
@@ -171,7 +235,7 @@ for (const arg of args.filter((item) => item !== "--check")) {
   } else if ((await readFile(path, "utf8").catch(() => "")) === content) {
     console.log(`${path} 已是最新`);
   } else {
-    console.error(`${path} 与 tenon-design 的 tokens/ 不一致，请重新生成`);
+    console.error(`${path} 与 tenon-design 不一致，请重新生成`);
     process.exitCode = 1;
   }
 }
