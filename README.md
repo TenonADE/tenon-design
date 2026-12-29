@@ -70,7 +70,7 @@ node ../design/build.mjs icons-dart=<Dart 文件> objects=<素材目录>
 | 需要你处理 | `body`、`needs` | 身体按类别的 `needs`，眼睛按 `blink`，共用 `needsMs` |
 | 出错 | `body`、`error` | 进入时按 `shake` 动一次，时长 `errorMs` |
 
-`domo/manifest.json` 记录名字、底色和动作。`backgrounds` 是可选的底色，每个形象的 `background` 是默认用哪一个。形象和底色的名字存进用户数据，发布后不能改。坐标和位移都是整张图边长的比例，左上角为原点。
+`domo/manifest.json` 记录名字、底色和动作。`backgrounds` 是可选的底色，每个形象的 `background` 是默认用哪一个。形象和底色的名字存进用户数据，发布后不能改。坐标和位移都是整张图边长的比例，左上角为原点。`scale` 是整张图的边长占头像边长的比例，居中放，动作的幅度跟着缩小。增加形象或改动作后，要确认各状态都不超出圆形的底。
 
 - `work`、`needs`、`shake` 的每一项依次是进度、Y 位移、顺时针角度、X 缩放、Y 缩放，以 `pivot` 为中心，先缩放、再旋转、再平移。`needs` 里向上（负数）的位移要乘该形象的 `jumpScale`。
 - `scan` 的每一项是进度和行程，位移为行程乘 `pupilRange.x` 的下限。
