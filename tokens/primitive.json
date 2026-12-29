@@ -439,7 +439,7 @@
       }
     },
     "icon": {
-      "$description": "列表图标：单行列表、按钮里的图标",
+      "$description": "列表图标的占位：单行列表、按钮里的图标",
       "desktop": {
         "small": {
           "$type": "dimension",
@@ -528,6 +528,99 @@
         "large": {
           "$type": "dimension",
           "$value": "26px"
+        }
+      }
+    },
+    "glyph": {
+      "$description": "项目图标和单行列表里的 Agent 图标画出来的大小，在占位里居中，不影响排版",
+      "desktop": {
+        "small": {
+          "$type": "dimension",
+          "$value": "14px"
+        },
+        "standard": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "large": {
+          "$type": "dimension",
+          "$value": "18px"
+        }
+      },
+      "phone": {
+        "small": {
+          "$type": "dimension",
+          "$value": "18px"
+        },
+        "standard": {
+          "$type": "dimension",
+          "$value": "20px"
+        },
+        "large": {
+          "$type": "dimension",
+          "$value": "22px"
+        }
+      }
+    },
+    "glyph-computer": {
+      "$description": "电脑图标画出来的大小，用法同 glyph",
+      "desktop": {
+        "small": {
+          "$type": "dimension",
+          "$value": "16px"
+        },
+        "standard": {
+          "$type": "dimension",
+          "$value": "18px"
+        },
+        "large": {
+          "$type": "dimension",
+          "$value": "20px"
+        }
+      },
+      "phone": {
+        "small": {
+          "$type": "dimension",
+          "$value": "20px"
+        },
+        "standard": {
+          "$type": "dimension",
+          "$value": "22px"
+        },
+        "large": {
+          "$type": "dimension",
+          "$value": "24px"
+        }
+      }
+    },
+    "glyph-small": {
+      "$description": "小字行里电脑图标画出来的大小，用法同 glyph",
+      "desktop": {
+        "small": {
+          "$type": "dimension",
+          "$value": "12px"
+        },
+        "standard": {
+          "$type": "dimension",
+          "$value": "14px"
+        },
+        "large": {
+          "$type": "dimension",
+          "$value": "16px"
+        }
+      },
+      "phone": {
+        "small": {
+          "$type": "dimension",
+          "$value": "12px"
+        },
+        "standard": {
+          "$type": "dimension",
+          "$value": "14px"
+        },
+        "large": {
+          "$type": "dimension",
+          "$value": "16px"
         }
       }
     },
