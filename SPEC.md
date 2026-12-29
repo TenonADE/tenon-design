@@ -186,7 +186,7 @@ Tenon 自己的工具先把标题写清楚，多数不用展开。补充文字�
 - 自选的强调色由各端用同一个算法算出其余几种。“调”是每步朝目标色混入 6%，每步取整到 8 位，直到满足条件，最多 100 步：
   1. `accent.default`：把选的颜色朝黑色调，直到和白字的对比度不低于 4.6。
   2. `accent.tint`：`accent.default` 混入 `surface.raised`，浅色 87%，深色 62%。
-  3. `accent.link`：把 `accent.default` 朝黑色（深色时朝白色）调，直到在 `accent.tint`、`surface.raised`、`surface.app`、`surface.field`、`wall.panel` 上都不低于 4.6。
+  3. `accent.link`：把 `accent.default` 朝黑色（深色时朝白色）调，直到在 `accent.tint`、`surface.raised`、`surface.popover`、`surface.app`、`surface.field`、`wall.panel` 上都不低于 4.6。
   4. `accent.vivid`：`accent.default` 混入 15% 白色，再朝黑色调，直到和白色图标的对比度不低于 3.1。
 - 背景是四角渐变，四角亮度接近，只小幅转色相，写法是：
 
@@ -198,13 +198,13 @@ radial-gradient(80% 85% at 100% 100%, <wall.bottom-right>, transparent),
 ```
 
 - 首页中间再加一团光：`radial-gradient(48% 46% at 50% 42%, <wall.glow>, transparent)`。
-- 背景上有很淡的榫卯压印，素材是 `wall/joint-<soft|strong>-<light|dark>.svg`，按 560 px 平铺，盖在渐变上、卡片下。只铺在内容区，不垫在侧栏文字下面。“背景浮雕”默认关，关闭只去掉压印，保留渐变和首页的光，效果预览同步变化。
+- 背景上有很淡的榫卯压印，素材是 `wall/joint-<soft|strong>-<light|dark>.svg`，按 560 px 平铺，盖在渐变上、卡片下。只铺在内容区，不垫在侧栏文字下面。“背景浮雕”默认关，关闭只去掉压印，保留渐变和首页的光，效果预览同步变化。回复不显示成卡片时，开关下说明“回复不显示成卡片时，对话里不铺浮雕”。
 
 ### 回复不显示成卡片
 
 用户关掉“回复显示成卡片”后，只改对话页，其他页面的卡片不变：
 
-- 回复去掉底、边、圆角和阴影，正文左缘和右缘对齐原来卡片的外缘，不留卡片内边距。
+- 回复去掉底、边、圆角和阴影，正文左缘和右缘对齐原来卡片的外缘，不留卡片内边距。卡片下方操作行的第一个图标也对齐这条左缘，点按范围不变。
 - 回复里的小块（委派、子 Agent、代码、命令输出、改动汇总）统一用 `surface.block` 底，加 1 px 的 `border.subtle` 边，圆角不变。工具图标的灰底改用 `surface.field`。
 - 顶栏去掉卡片，平铺在顶上，下面一条 1 px 的 `border.subtle`。输入区不变。
 - 对话区背景上叠一层 `wall.veil`，不铺压印。桌面侧栏、右侧栏和平板左栏不叠。
