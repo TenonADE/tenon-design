@@ -77,7 +77,7 @@
 - 状态色固定，不随主题和浓淡变。橙色只表示需要用户处理，绿色只表示通过、新增和开着自动放行。红色只表示失败、删除、额度耗尽临界（>95%）和“完全访问”这一档权限：选中时的图标和文字，以及权限菜单里的这一项，都用 `status.error`。停止并归档、移除、删除这类危险按钮的底用 `status.error-solid`，上面放白字。
 - 额度进度条和数值分 3 档：≤70% 用固定的蓝色（`status.normal`），>70% 用偏黄色（`status.caution`），>95% 用红色（`status.error`）。桌面端和手机端共用这一套颜色与阈值。
 - “进行中”的图形用 `status.running`，文字用中性色。`status.running`、`status.background`、`status.unread` 和 `status.waiting-dot` 只画图形，不写字。
-- 工具图标是圆底加图标，用户可以选彩色（默认）或灰色，收起和展开后一起变。彩色是 `tool` 颜色的圆底加白色图标，不随主题变。运行用青绿 `tool.exec`，思考用暗黄 `tool.think`，其他和切换模式用玫紫 `tool.other`。灰色是 `surface.field` 圆底加 `text.secondary` 图标。失败的那一步两种下都是 `tool.fail` 圆底加白色图标。
+- 工具图标是圆底加图标。标准档桌面圆底 18、图标 12，手机圆底 22、图标 14，圆底左缘对齐正文，和文字隔 8。用户可以选彩色（默认）或灰色，收起和展开后一起变。彩色是 `tool` 颜色的圆底加白色图标，不随主题变。运行用青绿 `tool.exec`，思考用暗黄 `tool.think`，其他和切换模式用玫紫 `tool.other`。灰色是 `surface.field` 圆底加 `text.secondary` 图标。失败的那一步两种下都是 `tool.fail` 圆底加白色图标。
 
 ## 过程行
 
