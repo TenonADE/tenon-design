@@ -30,7 +30,7 @@ Tenon 各端共用的界面规范、设计 token、图标和 Domo 头像。做�
 | `build.mjs` | 生成脚本 |
 | `check.mjs` | 内置主题的对比度检查，`build.mjs` 每次运行都先跑，不合格就报错 |
 
-颜色写 `#rrggbb` 或 `#rrggbbaa`，尺寸写 `px`。字号和尺寸分桌面（`desktop`）和手机（`phone`），各有小、标准、大三档。
+颜色写 `#rrggbb` 或 `#rrggbbaa`，尺寸写 `px`。字号和尺寸分桌面（`desktop`）和手机（`phone`），各有小、标准、大三档。行高 `line` 默认两端共用，手机要不同时写在 `phone.line` 里。
 
 ## 改 token
 
