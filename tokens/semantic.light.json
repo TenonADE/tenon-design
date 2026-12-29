@@ -132,6 +132,11 @@
       "$value": "#2f7ff0",
       "$description": "正在跑、未读"
     },
+    "tool": {
+      "$type": "color",
+      "$value": "#1f9d8a",
+      "$description": "在等命令或工具的结果"
+    },
     "background": {
       "$type": "color",
       "$value": "#8069dc",

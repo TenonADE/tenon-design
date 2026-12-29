@@ -160,6 +160,45 @@
         "$value": 1.4
       }
     },
+    "steps": {
+      "$description": "过程行：收起的一行和展开后每一步的标题",
+      "desktop": {
+        "small": {
+          "$type": "dimension",
+          "$value": "12px"
+        },
+        "standard": {
+          "$type": "dimension",
+          "$value": "13px"
+        },
+        "large": {
+          "$type": "dimension",
+          "$value": "15px"
+        }
+      },
+      "phone": {
+        "small": {
+          "$type": "dimension",
+          "$value": "12px"
+        },
+        "standard": {
+          "$type": "dimension",
+          "$value": "13px"
+        },
+        "large": {
+          "$type": "dimension",
+          "$value": "15px"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "line": {
+        "$type": "number",
+        "$value": 1.4
+      }
+    },
     "meta": {
       "$description": "辅助：列表第二行、时间、分区标题、说明",
       "desktop": {
