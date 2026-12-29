@@ -123,7 +123,7 @@ function dart() {
     "\n/// 头像的渐变，从上到下。放表情时的淡底随深浅变，在各套颜色的 avatar*Tint。",
     `\nconst avatarGradients = <String, List<Color>>{\n${Object.entries(primitive.avatar).map(([name, { from, to }]) => `  '${name}': [${dartColor(from.$value)}, ${dartColor(to.$value)}],\n`).join("")}};\n`,
     "\n/// 一种文字角色。sizes 依次是小、标准、大。\nfinal class TypeToken {\n  const TypeToken(this.sizes, this.weight, this.height);\n  final List<double> sizes;\n  final int weight;\n  final double height;\n}\n",
-    dartClass("TypeTokens", Object.entries(primitive.type).map(([name, item]) => [name, `TypeToken(${list(item)}, ${item.weight.$value}, ${item.line.$value})`])),
+    dartClass("TypeTokens", Object.entries(primitive.type).map(([name, item]) => [name, `TypeToken(${list(item)}, ${item.weight.$value}, ${(item.phone.line ?? item.line).$value})`])),
     "\n/// 手机的尺寸，依次是小、标准、大。",
     dartClass("SizeTokens", [
       ...Object.entries(primitive.size).map(([name, item]) => [camel([name]), `<double>${list(item)}`]),

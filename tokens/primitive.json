@@ -19,15 +19,15 @@
       "phone": {
         "small": {
           "$type": "dimension",
-          "$value": "28px"
+          "$value": "24px"
         },
         "standard": {
           "$type": "dimension",
-          "$value": "30px"
+          "$value": "26px"
         },
         "large": {
           "$type": "dimension",
-          "$value": "34px"
+          "$value": "30px"
         }
       },
       "weight": {
@@ -58,15 +58,15 @@
       "phone": {
         "small": {
           "$type": "dimension",
-          "$value": "16px"
+          "$value": "15px"
         },
         "standard": {
           "$type": "dimension",
-          "$value": "17px"
+          "$value": "16px"
         },
         "large": {
           "$type": "dimension",
-          "$value": "19px"
+          "$value": "18px"
         }
       },
       "weight": {
@@ -97,15 +97,19 @@
       "phone": {
         "small": {
           "$type": "dimension",
-          "$value": "15px"
+          "$value": "14px"
         },
         "standard": {
           "$type": "dimension",
-          "$value": "16px"
+          "$value": "15px"
         },
         "large": {
           "$type": "dimension",
-          "$value": "18px"
+          "$value": "17px"
+        },
+        "line": {
+          "$type": "number",
+          "$value": 1.5
         }
       },
       "weight": {
@@ -136,15 +140,15 @@
       "phone": {
         "small": {
           "$type": "dimension",
-          "$value": "15px"
+          "$value": "14px"
         },
         "standard": {
           "$type": "dimension",
-          "$value": "16px"
+          "$value": "15px"
         },
         "large": {
           "$type": "dimension",
-          "$value": "18px"
+          "$value": "17px"
         }
       },
       "weight": {
@@ -175,15 +179,15 @@
       "phone": {
         "small": {
           "$type": "dimension",
-          "$value": "12px"
+          "$value": "11px"
         },
         "standard": {
           "$type": "dimension",
-          "$value": "13px"
+          "$value": "12px"
         },
         "large": {
           "$type": "dimension",
-          "$value": "15px"
+          "$value": "14px"
         }
       },
       "weight": {
@@ -214,15 +218,19 @@
       "phone": {
         "small": {
           "$type": "dimension",
-          "$value": "12px"
+          "$value": "11px"
         },
         "standard": {
           "$type": "dimension",
-          "$value": "13px"
+          "$value": "12px"
         },
         "large": {
           "$type": "dimension",
-          "$value": "15px"
+          "$value": "14px"
+        },
+        "line": {
+          "$type": "number",
+          "$value": 1.5
         }
       },
       "weight": {
@@ -294,15 +302,15 @@
       "phone": {
         "small": {
           "$type": "dimension",
-          "$value": "42px"
+          "$value": "38px"
         },
         "standard": {
           "$type": "dimension",
-          "$value": "44px"
+          "$value": "40px"
         },
         "large": {
           "$type": "dimension",
-          "$value": "50px"
+          "$value": "46px"
         }
       }
     },
@@ -325,15 +333,15 @@
       "phone": {
         "small": {
           "$type": "dimension",
-          "$value": "60px"
+          "$value": "54px"
         },
         "standard": {
           "$type": "dimension",
-          "$value": "64px"
+          "$value": "58px"
         },
         "large": {
           "$type": "dimension",
-          "$value": "72px"
+          "$value": "66px"
         }
       }
     },
@@ -356,15 +364,15 @@
       "phone": {
         "small": {
           "$type": "dimension",
-          "$value": "54px"
+          "$value": "48px"
         },
         "standard": {
           "$type": "dimension",
-          "$value": "58px"
+          "$value": "52px"
         },
         "large": {
           "$type": "dimension",
-          "$value": "64px"
+          "$value": "58px"
         }
       }
     },
@@ -387,15 +395,15 @@
       "phone": {
         "small": {
           "$type": "dimension",
-          "$value": "44px"
+          "$value": "40px"
         },
         "standard": {
           "$type": "dimension",
-          "$value": "46px"
+          "$value": "42px"
         },
         "large": {
           "$type": "dimension",
-          "$value": "52px"
+          "$value": "48px"
         }
       }
     },
@@ -418,15 +426,15 @@
       "phone": {
         "small": {
           "$type": "dimension",
-          "$value": "38px"
+          "$value": "34px"
         },
         "standard": {
           "$type": "dimension",
-          "$value": "40px"
+          "$value": "36px"
         },
         "large": {
           "$type": "dimension",
-          "$value": "44px"
+          "$value": "40px"
         }
       }
     },
@@ -449,15 +457,15 @@
       "phone": {
         "small": {
           "$type": "dimension",
-          "$value": "20px"
+          "$value": "18px"
         },
         "standard": {
           "$type": "dimension",
-          "$value": "20px"
+          "$value": "18px"
         },
         "large": {
           "$type": "dimension",
-          "$value": "22px"
+          "$value": "20px"
         }
       }
     },
@@ -542,15 +550,15 @@
       "phone": {
         "small": {
           "$type": "dimension",
-          "$value": "30px"
+          "$value": "27px"
         },
         "standard": {
           "$type": "dimension",
-          "$value": "30px"
+          "$value": "27px"
         },
         "large": {
           "$type": "dimension",
-          "$value": "33px"
+          "$value": "30px"
         }
       }
     },
