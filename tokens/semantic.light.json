@@ -32,12 +32,12 @@
     },
     "secondary": {
       "$type": "color",
-      "$value": "#565c63",
+      "$value": "#51575e",
       "$description": "次要按钮、步骤摘要"
     },
     "tertiary": {
       "$type": "color",
-      "$value": "#5c626a",
+      "$value": "#555b62",
       "$description": "时间、第二行、占位文字"
     },
     "mine-secondary": {
@@ -68,21 +68,26 @@
       "$type": "color",
       "$value": "#00000026"
     },
-    "card": {
-      "$type": "color",
-      "$value": "#1f2f4112",
-      "$description": "卡片的细边，画在卡片外侧"
-    },
     "highlight": {
       "$type": "color",
       "$value": "#ffffff26",
-      "$description": "卡片、我的消息和新对话按钮顶部内侧的亮边"
+      "$description": "弹窗、菜单和新对话按钮顶部内侧的亮线"
+    },
+    "card-top": {
+      "$type": "color",
+      "$value": "#ffffff00",
+      "$description": "背景上的卡片顶部内侧的亮线"
+    },
+    "mine-top": {
+      "$type": "color",
+      "$value": "#ffffff73",
+      "$description": "我的消息顶部内侧的亮线"
     }
   },
   "wall": {
     "selected": {
       "$type": "color",
-      "$value": "#ffffff9e",
+      "$value": "#ffffffb8",
       "$description": "选中底：直接在背景上的侧栏和图标栏"
     },
     "field": {
@@ -94,6 +99,11 @@
       "$type": "color",
       "$value": "#1a2f4621",
       "$description": "直接在背景上的分割线"
+    },
+    "veil": {
+      "$type": "color",
+      "$value": "#ffffff8c",
+      "$description": "回复不显示成卡片时，对话区背景上叠的一层"
     }
   },
   "accent": {
@@ -109,7 +119,7 @@
   "status": {
     "waiting": {
       "$type": "color",
-      "$value": "#984200",
+      "$value": "#943f00",
       "$description": "需要你处理：文字"
     },
     "waiting-dot": {
@@ -144,7 +154,7 @@
     },
     "error": {
       "$type": "color",
-      "$value": "#b82c26",
+      "$value": "#ab2620",
       "$description": "失败、删除"
     },
     "error-solid": {
@@ -259,12 +269,56 @@
       "$type": "shadow",
       "$value": {
         "offsetX": "0px",
-        "offsetY": "6px",
-        "blur": "20px",
-        "spread": "-8px",
-        "color": "#0f2f5038"
+        "offsetY": "12px",
+        "blur": "28px",
+        "spread": "-12px",
+        "color": "{shade.far}"
       },
-      "$description": "背景上的卡片，和 shadow.1 叠在一起用"
+      "$description": "背景上的卡片：远"
+    },
+    "card-contact": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px",
+        "color": "{shade.contact}"
+      },
+      "$description": "背景上的卡片，三层叠在一起用：贴边"
+    },
+    "card-near": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "3px",
+        "blur": "8px",
+        "spread": "-2px",
+        "color": "{shade.near}"
+      },
+      "$description": "背景上的卡片：近"
+    },
+    "mine-contact": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px",
+        "color": "{shade.mine-contact}"
+      },
+      "$description": "我的消息，两层叠在一起用：贴边"
+    },
+    "mine-far": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "6px",
+        "blur": "14px",
+        "spread": "-8px",
+        "color": "{shade.mine-far}"
+      },
+      "$description": "我的消息：远"
     }
   }
 }

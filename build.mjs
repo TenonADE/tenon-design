@@ -27,11 +27,11 @@ function nested(values) {
 const isPrimitive = (token) => token.filePath && basename(token.filePath) === "primitive.json";
 const isScale = (token) => ["type", "size"].includes(token.path[0]);
 
-// 默认主题是淡的晴空，它的取值和 semantic 一起组成完整的一套。
+// 默认主题是淡的素净，它的取值和 semantic 一起组成完整的一套。
 async function build(mode, selector, filter) {
   const sd = new StyleDictionary({
     source: ["primitive", `semantic.${mode}`].map((name) => join(import.meta.dirname, "tokens", `${name}.json`)),
-    tokens: nested(themes.sky.soft[mode]),
+    tokens: nested(themes.plain.soft[mode]),
     usesDtcg: true,
     log: { verbosity: "silent", warnings: "disabled" },
     platforms: {
@@ -79,15 +79,15 @@ const pair = (token) => [token.path.join("."), {
   dark: dark.tokens.find((other) => other.name === token.name).$value,
 }];
 const isFixed = ({ path: [group, name] }) => ["status", "tool", "avatar", "shadow"].includes(group) || (group === "radius" && name === "full");
-const isThemeable = (token) => !isFixed(token) && ["surface", "text", "border", "accent", "wall", "radius", "font"].includes(token.path[0]);
+const isThemeable = (token) => !isFixed(token) && ["surface", "text", "border", "accent", "wall", "shade", "radius", "font"].includes(token.path[0]);
 const pairs = (filter) => Object.fromEntries(light.tokens.filter(filter).map(pair));
 
 function themeTs() {
   const value = (name, data) => `export const ${name} = ${JSON.stringify(data, null, 2)} as const;\n`;
   return [
-    `// ${NOTE}\n// 主题文件可以改的 token。\n${value("themeTokens", pairs(isThemeable))}`,
-    `// 主题改不了的 token：状态、工具和头像颜色，阴影，全圆角。\n${value("fixedTokens", pairs(isFixed))}`,
-    `// 内置主题，sky 是默认。每套有淡（soft，默认）和浓（strong）。\n${value("builtinThemes", themes)}`,
+    `// ${NOTE}\n// 随主题变的 token，以及界面共用的颜色、圆角和字体。\n${value("themeTokens", pairs(isThemeable))}`,
+    `// 不随主题变的 token：状态、工具和头像颜色，阴影的形状，全圆角。阴影里的颜色取自主题的 shade。\n${value("fixedTokens", pairs(isFixed))}`,
+    `// 内置主题，plain 是默认。每套有淡（soft，默认）和浓（strong）。\n${value("builtinThemes", themes)}`,
   ].join("\n");
 }
 
@@ -98,25 +98,27 @@ const dartNumber = (value) => parseFloat(value).toFixed(1);
 const dartClass = (name, fields) =>
   `\nabstract final class ${name} {\n${fields.map(([field, value]) => `  static const ${field} = ${value};\n`).join("")}}\n`;
 
-function dartValue({ $type, $value, original }) {
+const themed = (mode, color) => (color.startsWith("{") ? themes.plain.soft[mode][color.slice(1, -1)] : color);
+
+function dartValue({ $type, $value, original }, mode) {
   if ($type === "color") return dartColor($value);
   if ($type !== "shadow") return dartNumber($value);
   const { offsetX, offsetY, blur, spread, color } = original.$value;
-  return `BoxShadow(offset: Offset(${dartNumber(offsetX)}, ${dartNumber(offsetY)}), blurRadius: ${dartNumber(blur)}, spreadRadius: ${dartNumber(spread)}, color: ${dartColor(color)})`;
+  return `BoxShadow(offset: Offset(${dartNumber(offsetX)}, ${dartNumber(offsetY)}), blurRadius: ${dartNumber(blur)}, spreadRadius: ${dartNumber(spread)}, color: ${dartColor(themed(mode, color))})`;
 }
 
 function dart() {
-  const fields = (tokens) => tokens.map((token) => [camel(token.path), dartValue(token)]);
-  const modeFields = (tokens) => fields(tokens.filter((token) => !isPrimitive(token)));
+  const fields = (tokens, mode) => tokens.map((token) => [camel(token.path), dartValue(token, mode)]);
+  const modeFields = (tokens, mode) => fields(tokens.filter((token) => !isPrimitive(token)), mode);
   const group = (name, start = 1) => light.tokens.filter((token) => token.path[0] === name).map((token) => [camel(token.path.slice(start)), dartValue(token)]);
   const list = (item, platform = "phone") => `[${SIZES.map((size) => dartNumber(item[platform][size].$value)).join(", ")}]`;
-  const themeKeys = Object.keys(themes.sky.soft.light);
+  const themeKeys = Object.keys(themes.plain.soft.light);
   const theme = (values) => `ThemeColors(${themeKeys.map((key) => `${camel(key.split("."))}: ${dartColor(values[key])}`).join(", ")})`;
   const tone = ({ light, dark }) => `(light: ${theme(light)}, dark: ${theme(dark)})`;
   return [
     `// ${NOTE}\n// dart format off\nimport 'package:flutter/painting.dart';\n`,
-    dartClass("LightTokens", modeFields(light.tokens)),
-    dartClass("DarkTokens", modeFields(dark.tokens)),
+    dartClass("LightTokens", modeFields(light.tokens, "light")),
+    dartClass("DarkTokens", modeFields(dark.tokens, "dark")),
     dartClass("RadiusTokens", fields(light.tokens.filter((token) => token.path[0] === "radius"))),
     dartClass("SpaceTokens", fields(light.tokens.filter((token) => token.path[0] === "space"))),
     dartClass("ToolTokens", group("tool")),
@@ -131,7 +133,7 @@ function dart() {
     ]),
     `\n/// 一套内置主题在一种浓淡、一种深浅下的颜色。\nfinal class ThemeColors {\n  const ThemeColors({${themeKeys.map((key) => `required this.${camel(key.split("."))}`).join(", ")}});\n${themeKeys.map((key) => `  final Color ${camel(key.split("."))};\n`).join("")}}\n`,
     "\ntypedef ThemeTone = ({ThemeColors light, ThemeColors dark});\n",
-    "\n/// 内置主题，sky 是默认。每套有淡（soft，默认）和浓（strong）。[LightTokens] 和 [DarkTokens] 里是淡的 sky。",
+    "\n/// 内置主题，plain 是默认。每套有淡（soft，默认）和浓（strong）。[LightTokens] 和 [DarkTokens] 里是淡的 plain。\n/// 卡片和我的消息的阴影，形状取 [LightTokens] 和 [DarkTokens] 的 shadowCard*、shadowLift、shadowMine*，颜色换成主题的 shade*。",
     `\nconst builtinThemes = <String, ({ThemeTone soft, ThemeTone strong})>{\n${Object.entries(themes).map(([name, { soft, strong }]) => `  '${name}': (soft: ${tone(soft)}, strong: ${tone(strong)}),\n`).join("")}};\n`,
   ].join("");
 }
