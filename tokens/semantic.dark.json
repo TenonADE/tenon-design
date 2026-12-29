@@ -114,6 +114,10 @@
       "$type": "color",
       "$value": "#5b9dff"
     },
+    "tool": {
+      "$type": "color",
+      "$value": "#2fb8a3"
+    },
     "background": {
       "$type": "color",
       "$value": "#a897f5"
