@@ -27,13 +27,16 @@ export function problems(label, dark, color) {
   };
   const corners = ["base", "top-left", "top-right", "bottom-right"].map((name) => color(`wall.${name}`));
   const walls = [...corners, ...corners.map((under) => over(color("wall.glow"), under))];
-  const card = color("surface.raised");
-  // 用户的图片可能是任何颜色，按最不利的一种算。
-  const glass = over(color("surface.glass"), dark ? "#ffffff" : "#000000");
+  const sides = [...corners.map((under) => over(color("wall.side"), under)), color("wall.panel")];
+  const raised = color("surface.raised");
+  // 卡片是半透明的，按它盖在背景每一处的结果算。
+  const cards = walls.map((wall) => over(color("surface.card"), wall));
+  const withTop = (unders, token) => [...unders, ...unders.map((under) => over(color(token), under))];
   const grounds = {
-    卡片: [card, over(color("surface.selected"), card), color("surface.field"), color("surface.code"), color("surface.popover")],
-    背景: [...walls, ...walls.map((under) => over(color("wall.selected"), under)), ...walls.map((under) => over(color("wall.field"), under))],
-    图片上的玻璃底: [glass, over(color("wall.selected"), glass)],
+    卡片: [...withTop([...cards, raised], "surface.selected"), color("surface.field"), color("surface.code"), color("surface.popover")],
+    背景: [...withTop(walls, "wall.selected"), ...walls.map((under) => over(color("wall.field"), under))],
+    侧栏: [...withTop(sides, "wall.selected"), ...sides.map((under) => over(color("wall.field"), under))],
+    不显示卡片时: [...walls.map((under) => over(color("wall.veil"), under)), color("surface.block")],
   };
   for (const [ground, colors] of Object.entries(grounds)) {
     for (const text of ["text.primary", "text.body", "text.secondary", "text.tertiary", "status.waiting", "status.error"]) {
@@ -44,10 +47,14 @@ export function problems(label, dark, color) {
     for (const text of ["text.primary", "text.mine-secondary"]) atLeast(`${text} 在我的消息 ${under} 上`, color(text), under, 4.5);
   }
   atLeast("按钮上的字", color("accent.text"), color("accent.default"), 4.5);
-  for (const under of [color("accent.tint"), card, ...walls]) atLeast(`accent.link 在 ${under} 上`, color("accent.link"), under, 4.5);
-  for (const wall of walls) {
-    if (dark) atLeast(`卡片对背景 ${wall}`, card, wall, 1.3);
-    if (luminance(wall) >= luminance(card)) found.push(`${label}：背景 ${wall} 比卡片亮`);
-  }
+  for (const under of [color("accent.tint"), raised, ...cards, ...walls, ...sides]) atLeast(`accent.link 在 ${under} 上`, color("accent.link"), under, 4.5);
+  walls.forEach((wall, i) => {
+    if (luminance(wall) >= luminance(cards[i])) found.push(`${label}：背景 ${wall} 比卡片亮`);
+  });
+  corners.forEach((wall, i) => {
+    if (luminance(sides[i]) >= luminance(wall)) found.push(`${label}：侧栏 ${sides[i]} 不比对话区 ${wall} 暗`);
+  });
+  // 一眼分得清是谁发的。
+  for (const card of cards) atLeast(`我的消息对回复卡片 ${card}`, color("surface.mine"), card, dark ? 1.4 : 1.2);
   return found;
 }

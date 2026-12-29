@@ -60,19 +60,23 @@
       "$type": "color",
       "$value": "#ffffff26"
     },
-    "card": {
-      "$type": "color",
-      "$value": "#ffffff17"
-    },
     "highlight": {
       "$type": "color",
       "$value": "#ffffff14"
+    },
+    "card-top": {
+      "$type": "color",
+      "$value": "#ffffff0d"
+    },
+    "mine-top": {
+      "$type": "color",
+      "$value": "#ffffff1c"
     }
   },
   "wall": {
     "selected": {
       "$type": "color",
-      "$value": "#ffffff1c"
+      "$value": "#ffffff1a"
     },
     "field": {
       "$type": "color",
@@ -81,6 +85,10 @@
     "line": {
       "$type": "color",
       "$value": "#ffffff1a"
+    },
+    "veil": {
+      "$type": "color",
+      "$value": "#00000000"
     }
   },
   "accent": {
@@ -234,10 +242,50 @@
       "$type": "shadow",
       "$value": {
         "offsetX": "0px",
-        "offsetY": "10px",
+        "offsetY": "12px",
         "blur": "28px",
+        "spread": "-12px",
+        "color": "{shade.far}"
+      }
+    },
+    "card-contact": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px",
+        "color": "{shade.contact}"
+      }
+    },
+    "card-near": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "3px",
+        "blur": "8px",
+        "spread": "-2px",
+        "color": "{shade.near}"
+      }
+    },
+    "mine-contact": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px",
+        "color": "{shade.mine-contact}"
+      }
+    },
+    "mine-far": {
+      "$type": "shadow",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "8px",
+        "blur": "18px",
         "spread": "-10px",
-        "color": "#000000aa"
+        "color": "{shade.mine-far}"
       }
     }
   }

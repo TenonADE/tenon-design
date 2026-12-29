@@ -106,10 +106,6 @@
         "large": {
           "$type": "dimension",
           "$value": "17px"
-        },
-        "line": {
-          "$type": "number",
-          "$value": 1.5
         }
       },
       "weight": {

@@ -4,9 +4,9 @@ Tenon 各端共用的界面规范、设计 token、图标和 Domo 头像。做�
 
 | 格式 | 内容 | 使用方 |
 | --- | --- | --- |
-| `css` | 全部 token 的 CSS 变量，含浅色、深色和三档字号，主题是默认的淡晴空 | `desktop/src/renderer/styles/tokens.gen.css` |
-| `theme` | 主题文件可以改的 token 和默认值、主题改不了的 token、内置主题的淡和浓 | `desktop/src/shared/theme-tokens.gen.ts` |
-| `dart` | 浅色、深色两套颜色（淡的晴空），内置主题的淡和浓，手机的字号和尺寸，圆角、间距、阴影和头像渐变 | `mobile/lib/ui/tokens.gen.dart` |
+| `css` | 全部 token 的 CSS 变量，含浅色、深色和三档字号，主题是默认的淡素净 | `desktop/src/renderer/styles/tokens.gen.css` |
+| `theme` | 随主题变的 token 和默认值、不随主题变的 token、内置主题的淡和浓 | `desktop/src/shared/theme-tokens.gen.ts` |
+| `dart` | 浅色、深色两套颜色（淡的素净），内置主题的淡和浓，手机的字号和尺寸，圆角、间距、阴影和头像渐变 | `mobile/lib/ui/tokens.gen.dart` |
 | `icons` | 线条图标的 React 组件 | `desktop/src/renderer/components/ui/icons.gen.tsx` |
 | `icons-dart` | 线条图标的路径数据 | `mobile/` |
 | `objects` | 原样复制 `icons/objects/` 里的彩色图标和清单 | `desktop/src/renderer/assets/objects/`、`mobile/` 的素材目录 |
@@ -22,7 +22,7 @@ Tenon 各端共用的界面规范、设计 token、图标和 Domo 头像。做�
 | `SPEC.md` | 界面规范：这些 token 怎么用 |
 | `tokens/primitive.json` | 不随深浅变的：字号、尺寸、间距、圆角、工具图标色、头像渐变、动画时长、字体 |
 | `tokens/semantic.light.json`、`tokens/semantic.dark.json` | 随深浅变的：按用途命名的颜色和阴影。两份的名字要一致 |
-| `tokens/themes.json` | 内置主题：`<主题>.<soft 或 strong>.<light 或 dark>`，`soft` 是淡（默认），`strong` 是浓。`sky` 是默认主题。每一份的 token 名字要一致，每一项的用途见 `SPEC.md` 的“主题” |
+| `tokens/themes.json` | 内置主题：`<主题>.<soft 或 strong>.<light 或 dark>`，`soft` 是淡（默认），`strong` 是浓。`plain` 是默认主题。每一份的 token 名字要一致，每一项的用途见 `SPEC.md` 的“主题” |
 | `wall/` | 背景的榫卯压印，可平铺的 SVG，按浓淡和深浅各一张：`joint-<soft 或 strong>-<light 或 dark>.svg` |
 | `icons/line.mjs` | 线条图标的定义，说明见下文 |
 | `icons/objects/` | 电脑和项目的彩色图标，说明见下文 |
