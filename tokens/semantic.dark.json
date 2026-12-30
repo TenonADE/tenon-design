@@ -1,5 +1,13 @@
 {
   "surface": {
+    "input": {
+      "$type": "color",
+      "$value": "#ffffff1a"
+    },
+    "input-popover": {
+      "$type": "color",
+      "$value": "#19191c"
+    },
     "selected": {
       "$type": "color",
       "$value": "#ffffff16"
@@ -74,6 +82,10 @@
     }
   },
   "wall": {
+    "input": {
+      "$type": "color",
+      "$value": "{surface.input}"
+    },
     "selected": {
       "$type": "color",
       "$value": "#ffffff1a"

@@ -31,6 +31,20 @@ export function problems(label, dark, color) {
   const raised = color("surface.raised");
   // 卡片是半透明的，按它盖在背景每一处的结果算。
   const cards = walls.map((wall) => over(color("surface.card"), wall));
+  // 输入框未聚焦时也要能辨认。按所在容器合成半透明底，再核对文字和占位符。
+  for (const [token, backgrounds] of [
+    ["surface.input", [...cards, raised, color("surface.sunken"), color("surface.code"), color("surface.block")]],
+    ["surface.input-popover", [color("surface.popover")]],
+    ["wall.input", sides],
+  ]) {
+    for (const base of backgrounds) {
+      const fill = over(color(token), base);
+      atLeast(`${token} 对底色 ${base}`, fill, base, 1.2);
+      for (const text of ["text.primary", "text.body", "text.secondary", "text.tertiary"]) {
+        atLeast(`${text} 在 ${token} ${fill} 上`, color(text), fill, 4.5);
+      }
+    }
+  }
   const withTop = (unders, token) => [...unders, ...unders.map((under) => over(color(token), under))];
   const grounds = {
     卡片: [...withTop([...cards, raised], "surface.selected"), color("surface.field"), color("surface.code"), color("surface.popover")],

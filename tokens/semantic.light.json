@@ -1,5 +1,15 @@
 {
   "surface": {
+    "input": {
+      "$type": "color",
+      "$value": "#0000001a",
+      "$description": "卡片内的文本输入底"
+    },
+    "input-popover": {
+      "$type": "color",
+      "$value": "#e5e5e8",
+      "$description": "弹窗、菜单和底部弹层中的文本输入底"
+    },
     "selected": {
       "$type": "color",
       "$value": "#232f3d13",
@@ -85,6 +95,11 @@
     }
   },
   "wall": {
+    "input": {
+      "$type": "color",
+      "$value": "#ffffffcc",
+      "$description": "侧栏和内置面板中的文本输入底"
+    },
     "selected": {
       "$type": "color",
       "$value": "#ffffffb8",
