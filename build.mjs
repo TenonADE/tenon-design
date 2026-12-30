@@ -78,7 +78,7 @@ const pair = (token) => [token.path.join("."), {
   light: token.$value,
   dark: dark.tokens.find((other) => other.name === token.name).$value,
 }];
-const isFixed = ({ path: [group, name] }) => ["status", "tool", "avatar", "shadow"].includes(group) || (group === "radius" && name === "full");
+const isFixed = ({ path: [group, name] }) => ["status", "tool", "avatar", "avatar-image", "shadow"].includes(group) || (group === "radius" && name === "full");
 const isThemeable = (token) => !isFixed(token) && ["surface", "text", "border", "accent", "wall", "shade", "radius", "font"].includes(token.path[0]);
 const pairs = (filter) => Object.fromEntries(light.tokens.filter(filter).map(pair));
 
@@ -122,6 +122,7 @@ function dart() {
     dartClass("RadiusTokens", fields(light.tokens.filter((token) => token.path[0] === "radius"))),
     dartClass("SpaceTokens", fields(light.tokens.filter((token) => token.path[0] === "space"))),
     dartClass("ToolTokens", group("tool")),
+    dartClass("AvatarImageTokens", group("avatar-image")),
     "\n/// 头像的渐变，从上到下。放表情时的淡底随深浅变，在各套颜色的 avatar*Tint。",
     `\nconst avatarGradients = <String, List<Color>>{\n${Object.entries(primitive.avatar).map(([name, { from, to }]) => `  '${name}': [${dartColor(from.$value)}, ${dartColor(to.$value)}],\n`).join("")}};\n`,
     "\n/// 一种文字角色。sizes 依次是小、标准、大。\nfinal class TypeToken {\n  const TypeToken(this.sizes, this.weight, this.height);\n  final List<double> sizes;\n  final int weight;\n  final double height;\n}\n",

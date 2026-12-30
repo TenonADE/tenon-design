@@ -812,6 +812,23 @@
       "$description": "失败"
     }
   },
+  "avatar-image": {
+    "light": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "上传的透明图片可选的浅色衬底"
+    },
+    "dark": {
+      "$type": "color",
+      "$value": "#1e2736",
+      "$description": "上传的透明图片可选的深色衬底"
+    },
+    "tile": {
+      "$type": "color",
+      "$value": "#c7cfd9",
+      "$description": "裁剪透明图片时的方格，与浅色衬底交替，只用于预览"
+    }
+  },
   "avatar": {
     "blue": {
       "from": {
