@@ -94,7 +94,10 @@ function themeTs() {
 const camel = (parts) => parts.join("-").replace(/-(\w)/g, (_, char) => char.toUpperCase());
 // CSS 的透明度在末尾，Dart 的在开头。
 const dartColor = (hex) => `Color(0x${hex.slice(7) || "ff"}${hex.slice(1, 7)})`;
-const dartNumber = (value) => parseFloat(value).toFixed(1);
+const dartNumber = (value) => {
+  const n = parseFloat(value);
+  return Number.isInteger(n) ? n.toFixed(1) : String(n);
+};
 const dartClass = (name, fields) =>
   `\nabstract final class ${name} {\n${fields.map(([field, value]) => `  static const ${field} = ${value};\n`).join("")}}\n`;
 
