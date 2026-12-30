@@ -38,8 +38,8 @@ export function problems(label, dark, color) {
     ["surface.input", [...cards, raised, color("surface.sunken"), color("surface.code"), color("surface.block")]],
     ["surface.input-popover", [color("surface.popover")]],
     ["wall.input", sides],
-    // 提问卡的自填项，选中后底色会再变一次，使用正文色做提示。
-    ["surface.input", withTop(options, "surface.selected"), ["text.primary", "text.body"]],
+    // 页面上的 Domo 名称和提问卡的自填项用正文色做提示，选中选项后底色会再变一次。
+    ["surface.input", [...walls, ...withTop(options, "surface.selected")], ["text.primary", "text.body"]],
   ]) {
     for (const base of backgrounds) {
       const fill = over(color(token), base);
