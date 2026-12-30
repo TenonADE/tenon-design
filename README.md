@@ -53,6 +53,8 @@ Tenon 各端共用的界面规范、设计 token、图标和 Domo 头像。做�
 
 **彩色图标**在 `icons/objects/<名字>.png`，96×96，透明底。`manifest.json` 记录名称和分组：`computers` 是电脑可选的图标，`projects` 是项目可选的图标，分成几组，每组的 `items` 和 `computers` 写法相同，`name` 是文件名，`zh`、`en` 是名称。名字存进用户数据，发布后不能改，也不能删。
 
+技术栈图标用 `stack-` 前缀。原图来自 Devicon（`@iconify-json/devicon` 1.2.96），转为 96×96 PNG。MIT 许可证随图标复制，见 [DEVICON-LICENSE.txt](icons/objects/DEVICON-LICENSE.txt)。各自的商标归原权利人所有。
+
 改了图标后，桌面端在 `desktop/` 运行 `pnpm gen`。手机端在 `mobile/` 运行下面的命令，路径由手机端定：
 
 ```sh

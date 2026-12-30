@@ -168,6 +168,18 @@
     }
   },
   "avatar": {
+    "outline": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "outline-width": {
+      "$type": "dimension",
+      "$value": "0.5px"
+    },
+    "outline-opacity": {
+      "$type": "number",
+      "$value": 0.1
+    },
     "blue": {
       "tint": {
         "$type": "color",
