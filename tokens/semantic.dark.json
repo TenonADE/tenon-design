@@ -74,11 +74,11 @@
     },
     "card-top": {
       "$type": "color",
-      "$value": "#ffffff0d"
+      "$value": "#ffffff1a"
     },
     "mine-top": {
       "$type": "color",
-      "$value": "#ffffff1c"
+      "$value": "#ffffff24"
     }
   },
   "wall": {

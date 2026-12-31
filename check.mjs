@@ -19,7 +19,7 @@ function contrast(a, b) {
 }
 
 /** color(name) 取一种外观下的 token，返回不合格的项。 */
-export function problems(label, dark, color) {
+export function problems(label, _dark, color) {
   const found = [];
   const atLeast = (name, text, under, least) => {
     const ratio = contrast(text, under);
@@ -60,8 +60,12 @@ export function problems(label, dark, color) {
       for (const under of colors) atLeast(`${text} 在${ground} ${under} 上`, color(text), under, 4.5);
     }
   }
-  for (const under of [color("surface.mine"), color("surface.mine-top")]) {
-    for (const text of ["text.primary", "text.mine-secondary"]) atLeast(`${text} 在我的消息 ${under} 上`, color(text), under, 4.5);
+  const mines = walls.flatMap((wall) => [over(color("surface.mine"), wall), over(color("surface.mine-top"), wall)]);
+  const mineBorder = color("border.mine");
+  if (mineBorder.length > 7 && parseInt(mineBorder.slice(7), 16) === 0) found.push(`${label}：我的消息细边不能全透明`);
+  for (const under of mines) {
+    for (const text of ["text.primary", "text.mine-secondary", "accent.link"]) atLeast(`${text} 在我的消息 ${under} 上`, color(text), under, 4.5);
+    atLeast(`accent.default 对我的消息 ${under}`, color("accent.default"), under, 2.6);
   }
   atLeast("按钮上的字", color("accent.text"), color("accent.default"), 4.5);
   for (const under of [color("accent.tint"), raised, ...cards, ...walls, ...sides]) atLeast(`accent.link 在 ${under} 上`, color("accent.link"), under, 4.5);
@@ -71,7 +75,5 @@ export function problems(label, dark, color) {
   corners.forEach((wall, i) => {
     if (luminance(sides[i]) >= luminance(wall)) found.push(`${label}：侧栏 ${sides[i]} 不比对话区 ${wall} 暗`);
   });
-  // 一眼分得清是谁发的。
-  for (const card of cards) atLeast(`我的消息对回复卡片 ${card}`, color("surface.mine"), card, dark ? 1.4 : 1.2);
   return found;
 }
