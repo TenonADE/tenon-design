@@ -85,12 +85,12 @@
     },
     "card-top": {
       "$type": "color",
-      "$value": "#ffffff00",
+      "$value": "#ffffffe0",
       "$description": "背景上的卡片顶部内侧的亮线"
     },
     "mine-top": {
       "$type": "color",
-      "$value": "#ffffff73",
+      "$value": "#ffffffeb",
       "$description": "我的消息顶部内侧的亮线"
     }
   },
