@@ -775,43 +775,6 @@
       "$description": "按钮、胶囊、头像、角标"
     }
   },
-  "tool": {
-    "read": {
-      "$type": "color",
-      "$value": "#3c9ce8",
-      "$description": "读取"
-    },
-    "search": {
-      "$type": "color",
-      "$value": "#8774e1",
-      "$description": "搜索"
-    },
-    "edit": {
-      "$type": "color",
-      "$value": "#f0922b",
-      "$description": "编辑"
-    },
-    "exec": {
-      "$type": "color",
-      "$value": "#1f9d8a",
-      "$description": "运行"
-    },
-    "think": {
-      "$type": "color",
-      "$value": "#b5860f",
-      "$description": "思考"
-    },
-    "other": {
-      "$type": "color",
-      "$value": "#c75f9b",
-      "$description": "其他、切换模式"
-    },
-    "fail": {
-      "$type": "color",
-      "$value": "#e5534b",
-      "$description": "失败"
-    }
-  },
   "avatar-image": {
     "light": {
       "$type": "color",

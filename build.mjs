@@ -5,7 +5,7 @@ import { cp, readdir, readFile, writeFile } from "node:fs/promises";
 import { basename, join, relative } from "node:path";
 import StyleDictionary from "style-dictionary";
 import { problems } from "./check.mjs";
-import { ICONS, STROKE, TONE_OPACITY } from "./icons/line.mjs";
+import { ICONS, SOLID_MODE, STROKE, TONE_OPACITY } from "./icons/line.mjs";
 
 const NOTE = "由 tenon-design 的 tokens/*.json 生成，请勿手改。";
 const ICON_NOTE = "由 tenon-design 的 icons/line.mjs 生成，请勿手改。";
@@ -124,7 +124,6 @@ function dart() {
     dartClass("DarkTokens", modeFields(dark.tokens, "dark")),
     dartClass("RadiusTokens", fields(light.tokens.filter((token) => token.path[0] === "radius"))),
     dartClass("SpaceTokens", fields(light.tokens.filter((token) => token.path[0] === "space"))),
-    dartClass("ToolTokens", group("tool")),
     dartClass("AvatarImageTokens", group("avatar-image")),
     "\n/// 头像的渐变，从上到下。放表情时的淡底随深浅变，在各套颜色的 avatar*Tint。",
     `\nconst avatarGradients = <String, List<Color>>{\n${Object.entries(primitive.avatar).map(([name, { from, to }]) => `  '${name}': [${dartColor(from.$value)}, ${dartColor(to.$value)}],\n`).join("")}};\n`,
@@ -142,22 +141,72 @@ function dart() {
   ].join("");
 }
 
-const lineIcons = Object.entries(ICONS).map(([name, [shape, detail, dots = "", tone = shape]]) => ({ name, line: shape + detail, dots, tone }));
+const lineIcons = Object.entries(ICONS).map(([name, [shape, detail, dots = "", tone = shape]]) => ({
+  name, shape, detail, line: shape + detail, dots, tone, solid: SOLID_MODE[name] ?? "",
+}));
 
 /** 桌面的线条图标。容器单位取的是图标自己的边长，线宽随它算。 */
 function iconsTsx() {
-  const args = ({ line, dots, tone }) => [line, dots, tone].map((path) => JSON.stringify(path)).join(", ");
+  const args = ({ shape, detail, line, dots, tone, solid }) =>
+    [shape, detail, line, dots, tone, solid].map((path) => JSON.stringify(path)).join(", ");
   return `// ${ICON_NOTE}
-import type { ReactElement, SVGProps } from "react";
+import { useId, type ReactElement, type SVGProps } from "react";
 
-export type IconWeight = "regular" | "fill";
+export type IconWeight = "regular" | "fill" | "solid";
 export interface IconProps extends SVGProps<SVGSVGElement> {
-  /** fill 是选中，多一层淡底。 */
+  /** fill 是双色柔面（多一层淡底），solid 是实心微标（主形状填实、内部细节透明镂空）。 */
   weight?: IconWeight;
 }
 export type Icon = (props: IconProps) => ReactElement;
 
-const make = (line: string, dots: string, tone: string): Icon => function LineIcon({ weight, style, ...rest }) {
+const make = (shape: string, detail: string, line: string, dots: string, tone: string, solidMode: string): Icon => function LineIcon({ weight, style, ...rest }) {
+  const maskId = useId();
+  if (weight === "solid") {
+    const strokeStyle = { vectorEffect: "non-scaling-stroke" as const, strokeWidth: "calc(${STROKE.base * 1.35}px + ${STROKE.scale * 135}cqw)" };
+    if (!shape) {
+      return (
+        <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"
+          style={{ containerType: "inline-size", ...style }} {...rest}>
+          {line && <path d={line} style={strokeStyle} />}
+          {dots && <path d={dots} fill="currentColor" stroke="none" />}
+        </svg>
+      );
+    }
+    if (solidMode === "ring") {
+      return (
+        <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"
+          style={{ containerType: "inline-size", ...style }} {...rest}>
+          <path d={shape} fill="currentColor" stroke="none" opacity={0.24} />
+          {line && <path d={line} style={strokeStyle} />}
+        </svg>
+      );
+    }
+    if (solidMode === "keep") {
+      return (
+        <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"
+          style={{ containerType: "inline-size", ...style }} {...rest}>
+          <path d={shape} fill="currentColor" stroke="none" />
+          {detail && <path d={detail} style={{ vectorEffect: "non-scaling-stroke", strokeWidth: "calc(${STROKE.base * 1.2}px + ${STROKE.scale * 120}cqw)" }} />}
+          {dots && <path d={dots} fill="currentColor" stroke="none" />}
+        </svg>
+      );
+    }
+    const cut = detail || dots;
+    return (
+      <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" style={{ containerType: "inline-size", ...style }} {...rest}>
+        {cut && (
+          <defs>
+            <mask id={maskId}>
+              <rect width="24" height="24" fill="white" />
+              {detail && <path d={detail} stroke="black" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />}
+              {dots && <path d={dots} fill="black" stroke="none" />}
+            </mask>
+          </defs>
+        )}
+        <path d={shape} fill="currentColor" mask={cut ? \`url(#\${maskId})\` : undefined} />
+      </svg>
+    );
+  }
   return (
     <svg
       viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"
@@ -177,18 +226,27 @@ ${lineIcons.map((icon) => `export const ${icon.name}Icon = /* @__PURE__ */ make(
 const iconsDart = () => `// ${ICON_NOTE}
 // dart format off
 
-/// 一个线条图标，坐标在 24×24 的网格里，三项都是 SVG 路径，没有的是空字符串。
+/// 一个线条图标，坐标在 24×24 的网格里，路径为空时用空字符串表示。
 final class LineIconData {
-  const LineIconData(this.line, this.dots, this.tone);
+  const LineIconData(this.shape, this.detail, this.line, this.dots, this.tone, [this.solidMode = '']);
 
-  /// 描边，圆头圆角，线宽见 [strokeWidth]。
+  /// 主形状，实心模式填实这一段。
+  final String shape;
+
+  /// 细节，实心模式默认从主形状透明镂空。
+  final String detail;
+
+  /// 完整描边，圆头圆角，线宽见 [strokeWidth]。
   final String line;
 
   /// 填实的点，和描边同色。
   final String dots;
 
-  /// 选中时垫在下面的淡底，同色，不透明度 [toneOpacity]。
+  /// 选中或双色柔面时垫在下面的淡底，同色，不透明度 [toneOpacity]。
   final String tone;
+
+  /// 实心模式的特殊画法：'keep' 保留细节描边，'ring' 保留圆环镂空，空字符串按默认透明镂空。
+  final String solidMode;
 
   static const toneOpacity = ${TONE_OPACITY};
 
@@ -197,7 +255,7 @@ final class LineIconData {
 }
 
 abstract final class LineIcons {
-${lineIcons.map(({ name, line, dots, tone }) => `  static const ${name[0].toLowerCase()}${name.slice(1)} = LineIconData('${line}', '${dots}', '${tone}');\n`).join("")}}
+${lineIcons.map(({ name, shape, detail, line, dots, tone, solid }) => `  static const ${name[0].toLowerCase()}${name.slice(1)} = LineIconData('${shape}', '${detail}', '${line}', '${dots}', '${tone}'${solid ? `, '${solid}'` : ""});\n`).join("")}}
 `;
 
 const formats = {
