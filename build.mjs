@@ -1,5 +1,5 @@
 // 由 tokens/*.json（DTCG）和 icons/line.mjs 生成各端用的文件，由各端在自己的仓库里调用：
-//   node ../design/build.mjs css=<路径> theme=<路径> dart=<路径> icons=<路径> icons-dart=<路径> domo=<目录> objects=<目录> wall=<目录> [--check]
+//   node ../design/build.mjs css=<路径> artifact=<路径> theme=<路径> dart=<路径> icons=<路径> icons-dart=<路径> domo=<目录> objects=<目录> wall=<目录> [--check]
 // domo、objects 和 wall 是原样复制 domo/、icons/objects/ 和 wall/。路径相对当前目录。--check 只比较，不写文件。
 import { cp, readdir, readFile, writeFile } from "node:fs/promises";
 import { basename, join, relative } from "node:path";
@@ -201,6 +201,7 @@ ${lineIcons.map(({ name, line, dots, tone }) => `  static const ${name[0].toLowe
 `;
 
 const formats = {
+  artifact: () => readFile(join(import.meta.dirname, "artifact.css"), "utf8"),
   icons: iconsTsx,
   "icons-dart": iconsDart,
   css: () => [`/* ${NOTE} */`, light.css, ...["standard", "small", "large"].map(scaleCss), dark.css].join("\n"),
@@ -235,7 +236,7 @@ for (const arg of args.filter((item) => item !== "--check")) {
     }
     continue;
   }
-  const content = formats[format]();
+  const content = await formats[format]();
   if (!args.includes("--check")) {
     await writeFile(path, content);
     console.log(`已生成 ${path}`);

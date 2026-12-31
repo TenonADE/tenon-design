@@ -5,6 +5,7 @@ Tenon 各端共用的界面规范、设计 token、图标和 Domo 头像。做�
 | 格式 | 内容 | 使用方 |
 | --- | --- | --- |
 | `css` | 全部 token 的 CSS 变量，含浅色、深色和三档字号，主题是默认的淡素净 | `desktop/src/renderer/styles/tokens.gen.css` |
+| `artifact` | HTML 产物的默认样式 | 桌面和手机的产物沙箱 |
 | `theme` | 随主题变的 token 和默认值、不随主题变的 token、内置主题的淡和浓 | `desktop/src/shared/theme-tokens.gen.ts` |
 | `dart` | 浅色、深色两套颜色（淡的素净），内置主题的淡和浓，手机的字号和尺寸，圆角、间距、阴影和头像渐变 | `mobile/lib/ui/tokens.gen.dart` |
 | `icons` | 线条图标的 React 组件 | `desktop/src/renderer/components/ui/icons.gen.tsx` |
@@ -31,6 +32,22 @@ Tenon 各端共用的界面规范、设计 token、图标和 Domo 头像。做�
 | `check.mjs` | 内置主题的对比度检查，`build.mjs` 每次运行都先跑，不合格就报错 |
 
 颜色写 `#rrggbb` 或 `#rrggbbaa`，尺寸写 `px`。字号和尺寸分桌面（`desktop`）和手机（`phone`），各有小、标准、大三档。行高 `line` 默认两端共用，手机要不同时写在 `phone.line` 里。
+
+## HTML 产物
+
+改 `artifact.css` 后，桌面运行 `pnpm gen`，手机运行 `node ../design/build.mjs artifact=assets/artifact.gen.css`（路径由使用方指定）。末尾加 `--check` 校验。两端使用相同的 CSS，仅为 `source: "artifact"` 的 `text/html` 响应在页面样式之前插入。保留文档类型，原件不变。主题变化时重新加载会重置页面内的临时状态。
+
+客户端在同一层中提供 `@layer tenon { :root { color-scheme: light; … } }`，深色用 `dark`。变量和 token 对应如下。页面可以直接使用这些变量，也可以用普通 CSS 覆盖默认样式。
+
+| 变量（统一加 `--tenon-` 前缀） | token |
+| --- | --- |
+| `bg`, `card`, `text`, `muted`, `border` | surface.app, surface.raised, text.body, text.secondary, border.strong |
+| `accent`, `on-accent`, `link` | accent.default, accent.text, accent.link（含自选强调色） |
+| `success`, `warning`, `error` | status.success, status.waiting, status.error |
+| `chart-1` 到 `chart-5` | accent.link, status.tool, status.background, status.waiting-dot, status.error |
+| `radius`, `font`, `mono` | radius.md, font.sans, font.mono |
+
+可选类为 `.tenon-card`（卡片）、`.tenon-grid`（响应式网格）、`.tenon-tag`（标签）、`.tenon-number`（大数字）。
 
 ## 改 token
 
