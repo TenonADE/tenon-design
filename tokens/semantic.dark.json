@@ -179,6 +179,36 @@
       "$value": "{status.running}"
     }
   },
+  "tool": {
+    "read": {
+      "$type": "color",
+      "$value": "#6fa4cf"
+    },
+    "search": {
+      "$type": "color",
+      "$value": "#9888d9"
+    },
+    "edit": {
+      "$type": "color",
+      "$value": "#cf985c"
+    },
+    "exec": {
+      "$type": "color",
+      "$value": "#56b0a0"
+    },
+    "think": {
+      "$type": "color",
+      "$value": "#c2a65c"
+    },
+    "other": {
+      "$type": "color",
+      "$value": "#bd80a5"
+    },
+    "fail": {
+      "$type": "color",
+      "$value": "#e57770"
+    }
+  },
   "avatar": {
     "outline": {
       "$type": "color",

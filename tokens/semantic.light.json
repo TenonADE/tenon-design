@@ -209,6 +209,43 @@
       "$value": "{status.running}"
     }
   },
+  "tool": {
+    "read": {
+      "$type": "color",
+      "$value": "#4c7da8",
+      "$description": "读取（莫兰迪蓝灰）"
+    },
+    "search": {
+      "$type": "color",
+      "$value": "#6f5fb0",
+      "$description": "搜索（莫兰迪紫）"
+    },
+    "edit": {
+      "$type": "color",
+      "$value": "#a56c30",
+      "$description": "编辑（莫兰迪暖棕）"
+    },
+    "exec": {
+      "$type": "color",
+      "$value": "#368073",
+      "$description": "运行（莫兰迪青绿）"
+    },
+    "think": {
+      "$type": "color",
+      "$value": "#927630",
+      "$description": "思考（莫兰迪暗金）"
+    },
+    "other": {
+      "$type": "color",
+      "$value": "#9c6084",
+      "$description": "其他、切换模式（莫兰迪玫紫）"
+    },
+    "fail": {
+      "$type": "color",
+      "$value": "#be423b",
+      "$description": "失败（莫兰迪珊瑚红）"
+    }
+  },
   "avatar": {
     "outline": {
       "$type": "color",

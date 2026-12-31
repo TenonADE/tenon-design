@@ -5,6 +5,8 @@
 export const STROKE = { base: 0.6, scale: 0.05 };
 /** 选中时淡底的不透明度。 */
 export const TONE_OPACITY = 0.2;
+/** 实心图标的特殊画法：keep 保留外部细节描边，ring 保留圆环镂空。其余有主形状时填实主形状并镂空内部细节。 */
+export const SOLID_MODE = { FolderOpen: "keep", Lightbulb: "keep", MagnifyingGlass: "ring" };
 
 const n = v => +v.toFixed(3);
 const r = (x, y, w, h, q) => `M${n(x+q)} ${y}H${n(x+w-q)}A${q} ${q} 0 0 1 ${n(x+w)} ${n(y+q)}V${n(y+h-q)}A${q} ${q} 0 0 1 ${n(x+w-q)} ${n(y+h)}H${n(x+q)}A${q} ${q} 0 0 1 ${x} ${n(y+h-q)}V${n(y+q)}A${q} ${q} 0 0 1 ${n(x+q)} ${y}Z`;
