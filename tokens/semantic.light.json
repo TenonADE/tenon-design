@@ -149,8 +149,8 @@
     },
     "normal": {
       "$type": "color",
-      "$value": "#2062a4",
-      "$description": "额度正常（≤70%）"
+      "$value": "{accent.default}",
+      "$description": "额度与上下文正常（≤70%），跟随主题强调色"
     },
     "running": {
       "$type": "color",

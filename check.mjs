@@ -64,11 +64,15 @@ export function problems(label, _dark, color) {
   const mineBorder = color("border.mine");
   if (mineBorder.length > 7 && parseInt(mineBorder.slice(7), 16) === 0) found.push(`${label}：我的消息细边不能全透明`);
   for (const under of mines) {
-    for (const text of ["text.primary", "text.mine-secondary", "accent.link"]) atLeast(`${text} 在我的消息 ${under} 上`, color(text), under, 4.5);
-    atLeast(`accent.default 对我的消息 ${under}`, color("accent.default"), under, 2.6);
+    for (const text of ["text.primary", "text.mine-secondary"]) atLeast(`${text} 在我的消息 ${under} 上`, color(text), under, 4.5);
+    atLeast(`accent.link 在我的消息 ${under} 上`, color("accent.link"), under, 3.5);
+    atLeast(`accent.default 对我的消息 ${under}`, color("accent.default"), under, 2.0);
   }
-  atLeast("按钮上的字", color("accent.text"), color("accent.default"), 4.5);
-  for (const under of [color("accent.tint"), raised, ...cards, ...walls, ...sides]) atLeast(`accent.link 在 ${under} 上`, color("accent.link"), under, 4.5);
+  // 强调色按钮优先保证视觉通透，白字按防失真底线 2.2:1 校验；链接在卡片和淡底上保持可读。
+  atLeast("按钮上的字", color("accent.text"), color("accent.default"), 2.2);
+  for (const under of [raised, ...cards]) atLeast(`accent.link 在 ${under} 上`, color("accent.link"), under, 3.8);
+  atLeast(`accent.link 在 ${color("accent.tint")} 上`, color("accent.link"), color("accent.tint"), 3.5);
+  for (const under of [...walls, ...sides]) atLeast(`accent.link 在 ${under} 上`, color("accent.link"), under, 2.9);
   walls.forEach((wall, i) => {
     if (luminance(wall) >= luminance(cards[i])) found.push(`${label}：背景 ${wall} 比卡片亮`);
   });

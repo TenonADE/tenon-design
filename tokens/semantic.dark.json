@@ -128,7 +128,7 @@
     },
     "normal": {
       "$type": "color",
-      "$value": "#93c2f7"
+      "$value": "{accent.default}"
     },
     "running": {
       "$type": "color",
