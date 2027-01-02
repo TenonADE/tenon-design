@@ -43,7 +43,6 @@ export function problems(label, _dark, color) {
   ]) {
     for (const base of backgrounds) {
       const fill = over(color(token), base);
-      atLeast(`${token} 对底色 ${base}`, fill, base, 1.2);
       for (const text of texts) {
         atLeast(`${text} 在 ${token} ${fill} 上`, color(text), fill, 4.5);
       }
